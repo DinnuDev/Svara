@@ -1,41 +1,35 @@
 <body>
 <div id="app">
   <header id="menubar"></header>
-  <nav id="nav" aria-label="Primary"></nav>
+  <nav id="nav" aria-label="Main"></nav>
   <main id="main">
     <div id="page" class="page" hidden></div>
-    <section id="studio" hidden aria-label="Dubbing studio">
-      <div id="ptool" role="toolbar" aria-label="Project toolbar"></div>
-      <div id="panebar" role="tablist" aria-label="Studio panels"></div>
+    <section id="studio" hidden aria-label="Studio">
+      <div id="ptool" role="toolbar" aria-label="Project"></div>
+      <div id="panebar" role="tablist" aria-label="Studio panels"><button role="tab" data-act="pane" data-v="timeline">Timeline</button><button role="tab" data-act="pane" data-v="browse">Lines</button><button role="tab" data-act="pane" data-v="insp">Edit</button></div>
       <div id="work">
         <div id="upper">
-          <section class="pane" id="leftPane" aria-label="Project browser"><div class="ptabs" role="tablist" id="leftTabs"></div><div id="leftHead"></div><div class="pbody" id="leftBody"></div></section>
-          <div class="split v" data-split="left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize browser"></div>
-          <section class="pane" id="previewPane" aria-label="Video preview">
-            <div id="stage"><div id="frame"><canvas id="pv"></canvas><video id="vid" playsinline hidden></video><div id="sub" dir="auto"></div></div></div>
+          <section class="pane" id="leftPane" aria-label="Lines and speakers"><div class="ptabs" role="tablist" id="leftTabs"></div><div id="leftHead"></div><div class="pbody" id="leftBody"></div></section>
+          <div class="split v" data-split="left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize line list"></div>
+          <section class="pane" id="previewPane" aria-label="Video">
+            <div id="stage"><video id="vid" playsinline muted preload="auto"></video><audio id="aud" preload="auto"></audio><div id="sub" dir="auto"></div><div id="noVid" class="empty" hidden></div></div>
             <div id="transport"></div>
           </section>
         </div>
         <div class="split h" data-split="upper" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize timeline"></div>
-        <section class="pane" id="lower" aria-label="Timeline and mixer">
-          <div class="tltool" id="tltool" role="toolbar" aria-label="Timeline tools"></div>
-          <canvas id="mini" aria-label="Whole project overview. Click to move the view."></canvas>
-          <div id="tlScroll"><div id="tlInner">
-            <div id="tlWrap"><canvas id="tl" tabindex="0" role="application" aria-label="Timeline. Up and down arrows select the previous or next dialogue line; left and right move the playhead."></canvas><div id="ph"></div></div>
-            <div id="heads"></div>
-          </div></div>
-          <div id="mixer" hidden></div>
+        <section class="pane" id="lower" aria-label="Timeline">
+          <div id="tlBody"><div id="heads"></div><div id="tlScroll"><div id="tlInner"></div><canvas id="tl" tabindex="0" role="application" aria-label="Timeline. Up and down arrows select a line, left and right move the playhead."></canvas><div id="ph" hidden></div></div>
+          <div id="tlZoom"><button type="button" class="ib s" data-act="zoomOut" aria-label="Zoom out" data-tip="Zoom out"><svg class="i" viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button><button type="button" class="ib s" data-act="zoomFit" aria-label="Show the whole video" data-tip="Show the whole video"><svg class="i" viewBox="0 0 16 16"><path d="M2 4v8M14 4v8M4.500 8h7M6 6 4.500 8 6 10M10 6l1.500 2L10 10"/></svg></button><button type="button" class="ib s" data-act="zoomIn" aria-label="Zoom in" data-tip="Zoom in"><svg class="i" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button></div></div>
         </section>
       </div>
-      <div class="split v" data-split="right" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize inspector"></div>
-      <aside class="pane" id="insp" aria-label="Inspector"></aside>
+      <div class="split v" data-split="right" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize editor"></div>
+      <aside class="pane" id="insp" aria-label="Line editor"></aside>
     </section>
   </main>
-  <aside id="guide" hidden aria-label="Dubbing workflow"></aside>
   <footer id="status"></footer>
 </div>
 <div id="jobs" hidden></div>
 <div id="toasts" role="status" aria-live="polite"></div>
 <div id="tip" hidden></div>
 <div id="live" class="vh" aria-live="polite"></div>
-<input type="file" id="filePick" multiple hidden accept="video/*,audio/*,.mkv,.avi,.flac,.m4a,.aac">
+<input type="file" id="srtPick" hidden accept=".srt,.vtt,text/plain">

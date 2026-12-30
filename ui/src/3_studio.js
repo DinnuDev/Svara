@@ -1,0 +1,106 @@
+/* ==================================================================
+   3. STUDIO: line list, speakers, line editor, transport
+   ================================================================== */
+const btn = (act, label, o = {}) => `<button type="button" class="btn ${o.c || ''}" data-act="${act}" ${o.d || ''} ${o.tip ? `data-tip="${esc(o.tip)}"` : ''} ${o.off ? 'disabled' : ''}>${o.i ? ico(o.i) : ''}<span>${esc(label)}</span></button>`;
+const ib = (act, i, label, o = {}) => `<button type="button" class="ib ${o.s ? 's' : ''} ${o.on ? 'on' : ''}" data-act="${act}" ${o.d || ''} aria-label="${esc(label)}" data-tip="${esc(label)}" ${o.off ? 'disabled' : ''}>${ico(i)}</button>`;
+const opt = (v, label, cur) => `<option value="${esc(v)}" ${String(v) === String(cur ?? '') ? 'selected' : ''}>${esc(label)}</option>`;
+const sld = (label, inp, v, a, b, st, fmt, d = '') => `<label class="sld"><span>${label}</span><input type="range" data-inp="${inp}" ${d} min="${a}" max="${b}" step="${st}" value="${v}"><output>${fmt(v)}</output></label>`;
+const paint = (r = document) => $$('input[type=range]', r).forEach(e => e.style.setProperty('--v', (e.value - e.min) / (e.max - e.min) * 100 + '%'));
+const dB = v => v <= -40 ? 'Off' : (v > 0 ? '+' : '') + (+v).toFixed(0) + ' dB', times = v => (+v).toFixed(2) + '×';
+const bar = j => `<div data-job="${j.id}" class="stack"><div class="row between"><span class="stg ell">${esc(j.stage)}</span><span class="row"><span class="pct num mut">${Math.round(j.pr * 100)}%</span>${btn('stopJob', 'Stop', { c: 's quiet', d: `data-id="${j.id}"` })}</span></div><div class="bar"><i style="width:${j.pr * 100}%"></i></div></div>`;
+
+/* ---------- Voices ---------- */
+const range = hz => !hz ? '' : hz < 105 ? 'very low' : hz < 145 ? 'low' : hz < 185 ? 'medium' : hz < 235 ? 'high' : 'very high';
+function voicesFor(lang, all) { const l = L(lang); return (l?.voices || []).filter(v => all || U.packs.installed[v.component]).flatMap(v => { const c = l.components.find(c => c.id === v.component), n = v.engine === 'supertonic' ? 'Supertonic' : c.name.replace(/^Voice: /, ''); return v.speakers.map(s => ({ part: v.component, engine: v.engine, lang: v.lang || null, sid: s.sid, pitch: s.pitch, group: n, name: v.speakers.length > 1 ? `${n} ${s.sid + 1}` : n })); }); }
+const voiceInfo = (lang, v) => v && voicesFor(lang, true).find(x => x.part === v.part && x.sid === v.sid);
+/** Suggests the voice closest in pitch to each speaker who has none yet, without giving two people the same one. */
+function assignVoices(p, lang) {
+  const all = voicesFor(lang); if (!all.length) return false; const used = new Set(p.speakers.map(s => s.voice[lang]).filter(Boolean).map(v => v.part + v.sid));
+  for (const s of p.speakers) { const v = s.voice[lang]; if (v && all.some(x => x.part === v.part && x.sid === v.sid)) continue; const cost = x => Math.abs(Math.log2((x.pitch || 160) / (s.pitch || 160))) + (used.has(x.part + x.sid) ? .8 : 0); const b = all.reduce((m, x) => cost(x) < cost(m) ? x : m); s.voice[lang] = { part: b.part, sid: b.sid }; used.add(b.part + b.sid); }
+  return true;
+}
+function voiceSelect(p, s, lang) {
+  const all = voicesFor(lang), v = s.voice[lang], g = [...new Set(all.map(x => x.group))]; if (!all.length) return `<p class="mut sm">${L(lang)?.voices.length ? 'Download this language to choose a voice.' : `No voice exists for ${esc(langName(lang))} yet.`}</p>`;
+  return `<select class="in" data-chg="voice" data-id="${s.id}" aria-label="Voice for ${esc(s.name)}"><option value="">Choose a voice</option>${g.map(n => `<optgroup label="${esc(n)}">${all.filter(x => x.group === n).sort((a, b) => (a.pitch || 0) - (b.pitch || 0)).map(x => opt(x.part + '|' + x.sid, x.name + (x.pitch ? `, ${range(x.pitch)}` : ''), v ? v.part + '|' + v.sid : '')).join('')}</optgroup>`).join('')}</select>`;
+}
+
+/* ---------- Shell ---------- */
+const NAV = [['home', 'Projects', 'folder'], ['studio', 'Studio', 'film'], ['languages', 'Languages', 'lang'], ['settings', 'Settings', 'gear']];
+let holding = false, editing = false; // a text field in use is never redrawn under the person's hands
+function renderNav() { const h = NAV.map(([k, l, i]) => `<button data-act="page" data-page="${k}" ${S.page === k ? 'aria-current="page"' : ''}>${ico(i)}<span>${l}</span></button>`).join(''); $('#nav').innerHTML = h; }
+function renderMenubar() { $('#menubar').innerHTML = `<div id="brand">${ico('logo')}<span>Svara</span></div><div id="tabs">${S.open.map(id => S.projects.find(p => p.id === id)).filter(Boolean).map(p => `<div class="ptab ${p.id === S.active && S.page === 'studio' ? 'on' : ''}" data-act="openProject" data-id="${p.id}" role="button" tabindex="0"><span class="ell">${esc(p.name)}</span>${ib('closeProject', 'x', 'Close ' + p.name, { d: `data-id="${p.id}"` })}</div>`).join('')}</div><span id="acctSlot"></span>`; }
+function renderStatus() {
+  const run = live().filter(j => !j.quiet), j = run.find(x => x.state === 'running') || run[0], n = U.note;
+  $('#status').innerHTML = `${j ? `<button data-act="jobs"><span class="spin"></span><span>${esc(j.title)}: ${esc(j.stage)}${j.pr ? ` ${Math.round(j.pr * 100)}%` : ''}</span>${run.length > 1 ? `<span class="mut">${run.length - 1} more waiting</span>` : ''}</button>` : JOBS.some(x => !x.quiet) ? '<button data-act="jobs">Activity</button>' : ''}<span class="grow ell" id="stNote">${n ? esc(n.msg) : ''}</span><span id="stTime">${U.dirty ? 'Saving' : U.saved ? 'Saved' : ''}</span>`;
+}
+function renderJobs() { const b = $('#jobs'); if (b.hidden) return; const a = JOBS.filter(j => !j.quiet).slice().reverse(); b.innerHTML = `<div class="dh"><h2>Activity</h2>${ib('jobs', 'x', 'Close')}</div><div style="overflow:auto">${a.length ? a.map(j => `<div class="job"><div class="row between"><b class="ell">${esc(j.title)}</b>${j.state === 'running' || j.state === 'queued' ? '' : `<span class="tag ${j.state === 'done' ? 'ok' : j.state === 'failed' ? 'bad' : ''}">${{ done: 'Done', failed: 'Failed', stopped: 'Stopped' }[j.state]}</span>`}</div>${j.state === 'running' || j.state === 'queued' ? bar(j) : j.error ? `<p class="mut">${esc(j.error)}</p>` : ''}</div>`).join('') : '<p class="empty">Nothing has run yet.</p>'}</div>`; }
+function jobsChanged(big) { renderStatus(); renderJobs(); if (big) return refresh(); $$('[data-job]').forEach(e => { const j = JOBS.find(x => x.id === e.dataset.job); if (!j) return; $('.bar>i', e).style.width = j.pr * 100 + '%'; $('.pct', e).textContent = Math.round(j.pr * 100) + '%'; $('.stg', e).textContent = j.stage; }); }
+let refT = 0;
+function refresh() { if (refT) return; refT = requestAnimationFrame(() => { refT = 0; draw(); }); }
+function draw() {
+  const st = S.page === 'studio'; renderNav(); renderMenubar(); renderStatus(); $('#studio').hidden = !st; $('#page').hidden = st;
+  if (!st) { if (U.playing) pause(); const pg = $('#page'), y = pg.scrollTop; pg.innerHTML = `<div class="in-w">${(PAGES[S.page] || PAGES.home)()}</div>`; $$('table.rt', pg).forEach(t => { const h = $$('th', t).map(x => x.textContent); $$('tbody tr', t).forEach(r => [...r.children].forEach((d, i) => { d.dataset.l = h[i] || ''; })); }); pg.scrollTop = y; paint(pg); return; }
+  renderPTool(); renderLeft(); renderInsp(); renderTransport(); renderHeads(); TL.size(); head();
+}
+
+/* ---------- Toolbar: the next step is always the coloured button ---------- */
+function nextStep(p) {
+  if (!p) return null; if (jobFor(p.id).some(j => !j.quiet)) return null; const d = disk(p.id);
+  if (!d.ready || (d.source && !d.source.found)) return { act: 'findVideo', label: 'Choose the video', why: 'Svara needs the original video file to work on this project.' };
+  if (!p.analyzed) return { act: 'analyze', label: 'Find the dialogue', why: 'Svara separates voices from music, finds out who speaks when, and writes down every line.' };
+  if (!d.separated) return { act: 'separate', label: 'Prepare the sound', why: 'Voices have to be separated from the music on this computer once.' };
+  if (!p.lines.length) return null; if (!p.lang) return { act: 'addLang', label: 'Choose a language', why: 'Pick the language to dub into.' };
+  const st = p.lines.map(l => stateOf(l, p.lang)), n = langName(p.lang), e = st.filter(s => s === 'empty').length, v = st.filter(s => s === 'text' || s === 'stale').length;
+  if (e && (e < st.length || v || L(p.lang)?.translate && L(p.src)?.translate)) return { act: 'dub', label: `Dub into ${n}`, why: `Translates ${plural(e, 'line')}, then speaks ${e + v === 1 ? 'it' : 'them'}. You can change every line afterwards.` };
+  if (e) return { act: 'trHelp', label: 'Add translations', why: `Svara can’t translate from ${langName(p.src)} to ${n} by itself. Type the translations, or bring in a subtitle file.` };
+  if (v) return { act: 'dub', label: `Speak ${plural(v, 'line')}`, why: 'Makes the voice for lines that are new or changed.' };
+  return { act: 'export', label: 'Export', why: `All ${st.length} lines are ready. The export copies the original picture unchanged and replaces only the sound.` };
+}
+function renderPTool() {
+  const p = P(), n = nextStep(p), h = hist();
+  $('#ptool').innerHTML = p ? `<b class="ell" style="max-width:240px">${esc(p.name)}</b>${ib('projMenu', 'more', 'Project options')}<span class="sep"></span>${ib('undo', 'undo', h.undo.length ? 'Undo ' + h.undo.at(-1).label.toLowerCase() : 'Undo', { off: !h.undo.length })}${ib('redo', 'redo', h.redo.length ? 'Redo ' + h.redo.at(-1).label.toLowerCase() : 'Redo', { off: !h.redo.length })}<span class="grow"></span>${p.analyzed ? `<select class="in" id="ptLang" data-chg="lang" aria-label="Dub into">${p.targets.length ? '' : '<option value="">Dub into…</option>'}${p.targets.map(t => opt(t, langName(t), p.lang)).join('')}<option value="+">Add a language…</option></select>` : ''}${n && n.act !== 'export' ? btn(n.act, n.label, { c: 'pri', tip: n.why }) : ''}${btn('export', 'Export', { i: 'out', c: 'exp ' + (n?.act === 'export' ? 'pri' : ''), off: !canDub(p) })}` : `<span class="grow"></span>`;
+}
+
+/* ---------- Left: lines and speakers ---------- */
+function renderLeft() {
+  const p = P(); $('#leftTabs').innerHTML = [['lines', 'Lines', p?.lines.length], ['speakers', 'Speakers', p?.speakers.length]].map(([k, l, n]) => `<button role="tab" data-act="ltab" data-v="${k}" aria-selected="${U.ltab === k}">${l}${n ? `<span class="n">${n}</span>` : ''}</button>`).join('');
+  const body = $('#leftBody'), hd = $('#leftHead'); if (!p) { hd.innerHTML = body.innerHTML = ''; return; }
+  if (U.ltab === 'speakers') { hd.innerHTML = ''; body.innerHTML = p.speakers.length ? p.speakers.map(s => { const n = p.lines.filter(l => l.speaker === s.id).length; return `<div class="spk"><div class="row"><span class="dot" style="--c:${s.color}"></span><input class="in grow" data-chg="spName" data-id="${s.id}" value="${esc(s.name)}" aria-label="Speaker name">${ib('spHear', 'play', 'Hear ' + s.name, { d: `data-id="${s.id}"` })}${ib('spMenu', 'more', 'More for ' + s.name, { d: `data-id="${s.id}"` })}</div><p class="mut sm">${plural(n, 'line')}${s.pitch ? `, ${range(s.pitch)} voice` : ''}</p>${p.lang ? `<div class="row"><div class="grow">${voiceSelect(p, s, p.lang)}</div>${s.voice[p.lang] ? ib('tryVoice', 'voice', 'Try this voice', { d: `data-id="${s.id}"` }) : ''}</div>` : ''}</div>`; }).join('') : `<div class="empty">${ico('users')}<p>Speakers appear here once the dialogue has been found.</p></div>`; return; }
+  if (!$('#lineQ') && p.lines.length) hd.innerHTML = `<div id="scriptBar"><input class="in" id="lineQ" type="search" data-inp="lineQ" placeholder="Search lines" value="${esc(U.q)}" aria-label="Search lines"></div>`; if (!p.lines.length) hd.innerHTML = '';
+  const q = U.q.toLowerCase(), y = body.scrollTop, a = p.lines.filter(l => !q || l.text.toLowerCase().includes(q) || (p.lang && rd(l, p.lang).text.toLowerCase().includes(q)));
+  body.innerHTML = a.map(l => { const s = SP(l.speaker, p), st = p.lang ? stateOf(l, p.lang, p) : null, t = p.lang ? rd(l, p.lang).text : ''; return `<button class="ln ${l.id === U.line ? 'on' : ''}" data-act="line" data-id="${l.id}" style="--c:${s?.color || '#888'}"><span class="h"><span class="ell">${esc(s?.name || 'No speaker')}</span><span class="tc">${tc(l.start)}</span></span><span class="a" dir="auto">${esc(l.text) || '<i class="dim">Empty</i>'}</span>${p.lang ? `<span class="b ${t ? '' : 'none'}" dir="auto">${esc(l.keep ? 'Original voice kept' : t || 'Not translated')}</span>${st !== 'voiced' && st !== 'keep' && t ? `<span class="tag ${STATE[st][1]}">${STATE[st][0]}</span>` : ''}` : ''}</button>`; }).join('') || (p.lines.length ? '<p class="empty">No line matches your search.</p>' : `<div class="empty">${ico('list')}<p>${p.analyzed ? 'No speech was found in this video. You can add lines yourself.' : 'The lines people say appear here.'}</p>${p.analyzed ? btn('addLine', 'Add a line', { i: 'plus' }) : ''}</div>`);
+  body.scrollTop = y;
+}
+function select(id, o = {}) { if (U.line === id && !o.force) return; U.line = id; const l = LN(id); if (l && !o.keep) seek(l.start); if (innerWidth < 1000 && !o.keep) setPane('insp'); $$('.ln').forEach(e => e.classList.toggle('on', e.dataset.id === id)); const on = $('.ln.on'); if (on) on.scrollIntoView({ block: 'nearest' }); renderInsp(true); TL.dirty = true; }
+const setPane = v => { U.pane = v; $('#studio').dataset.pane = v; $$('#panebar button').forEach(b => b.setAttribute('aria-selected', b.dataset.v === v)); TL.dirty = true; };
+
+/* ---------- Right: the selected line, or what to do next ---------- */
+function renderInsp(force) {
+  const p = P(), el = $('#insp'); if (!p) { el.innerHTML = ''; return; } if (!force && el.contains(document.activeElement) && /TEXTAREA|INPUT/.test(document.activeElement.tagName) && document.activeElement.type !== 'range') { lineState(); return; }
+  const l = LN(U.line), y = $('.pbody', el)?.scrollTop || 0;
+  if (!l) {
+    const js = jobFor(p.id).filter(j => !j.quiet), n = nextStep(p), i = p.info, d = disk();
+    el.innerHTML = `<div class="pbody"><div class="sec">${js.length ? js.map(j => `<h2>${esc(j.title)}</h2>${bar(j)}`).join('') : n ? `<h2>${esc(n.label)}</h2><p class="mut">${esc(n.why)}</p><div>${btn(n.act, n.label, { c: 'pri' })}</div>` : ''}</div>${p.lines.length && !js.length ? `<div class="sec"><p class="mut">Select a line in the list or the timeline to change what is said.</p>${p.targets.length ? `<ul class="stack">${p.targets.map(t => { const g = progressOf(p, t); return `<li class="stack" style="gap:4px"><div class="row between"><span>${esc(langName(t))}</span><span class="mut num">${g.n} of ${g.total} lines ready</span></div><div class="bar ai"><i style="width:${g.n / g.total * 100}%"></i></div></li>`; }).join('')}</ul>` : ''}</div>` : ''}${i ? `<div class="sec"><h3>Original video</h3><dl class="kv"><dt>Length</dt><dd>${long(i.dur)}</dd><dt>Picture</dt><dd>${i.w} × ${i.h}, ${+i.fps.toFixed(2)} fps, ${esc(i.vcodec.toUpperCase())}</dd><dt>Sound</dt><dd>${esc(i.acodec.toUpperCase())}, ${i.channels} channel${i.channels === 1 ? '' : 's'}</dd><dt>Size</dt><dd>${mb(i.size)}</dd>${p.src ? `<dt>Spoken</dt><dd>${esc(langName(p.src))}</dd>` : ''}${d.source ? `<dt>File</dt><dd>${esc(d.source.path)}</dd>` : ''}</dl><p class="mut sm">This file is only ever read. Svara never changes it.</p></div>` : ''}</div>`; $('.pbody', el).scrollTop = y; return;
+  }
+  const g = p.lang, t = g ? rd(l, g) : null, k = p.lines.indexOf(l);
+  el.innerHTML = `<div class="stick row"><b>Line ${k + 1} of ${p.lines.length}</b><span class="grow"></span>${ib('prevLine', 'back', 'Previous line', { off: !k })}${ib('nextLine', 'fwd', 'Next line', { off: k === p.lines.length - 1 })}${ib('lineMenu', 'more', 'More for this line')}${ib('deselect', 'x', 'Close line')}</div><div class="pbody">
+  <div class="sec"><div class="g2"><label class="fld">Speaker<select class="in" data-chg="lnSp" aria-label="Speaker">${p.speakers.map(s => opt(s.id, s.name, l.speaker)).join('')}<option value="+">New speaker…</option></select></label><div class="g2"><label class="fld">Start<input class="in tc" data-chg="lnStart" value="${tc(l.start)}"></label><label class="fld">End<input class="in tc" data-chg="lnEnd" value="${tc(l.end)}"></label></div></div>
+  <div class="row between"><h3>${esc(langName(p.src || 'und'))}</h3>${btn('hearOrig', 'Hear original', { i: 'play', c: 's quiet' })}</div><textarea class="in src" id="lnSrc" data-inp="lnSrc" rows="2" dir="auto" lang="${esc(p.src || '')}" aria-label="Original line">${esc(l.text)}</textarea></div>
+  ${g ? `<div class="sec"><div class="row between"><h3>${esc(langName(g))}</h3>${L(g)?.translate && L(p.src)?.translate ? btn('trLine', t.text ? 'Translate again' : 'Translate', { c: 's quiet', i: 'refresh', off: l.keep || !!jobOf('translate') }) : ''}</div><textarea class="in dst" id="lnDst" data-inp="lnDst" rows="3" dir="auto" lang="${esc(g)}" aria-label="Translated line" placeholder="Type the ${esc(langName(g))} line" ${l.keep ? 'disabled' : ''}>${esc(t.text)}</textarea><div id="lnState"></div>
+  ${l.keep ? '' : `${sld('Speaking speed', 'lnSpeed', t.speed || 1, .7, 1.5, .05, times)}${sld('Volume', 'lnGain', t.gain || 0, -12, 12, 1, dB)}`}<label class="chk"><input type="checkbox" data-chg="lnKeep" ${l.keep ? 'checked' : ''}>Keep the original voice for this line</label></div>` : `<div class="sec"><p class="mut">Choose a language to dub into, then translate and speak this line.</p><div>${btn('addLang', 'Choose a language')}</div></div>`}</div>`;
+  $('.pbody', el).scrollTop = y; paint(el); lineState();
+}
+function lineState() { // the part under the translation, which changes while someone types
+  const p = P(), l = LN(U.line), b = $('#lnState'); if (!b || !l || !p.lang) return; const t = rd(l, p.lang), st = stateOf(l, p.lang), f = fitOf(l, p.lang), s = SP(l.speaker), v = voiceInfo(p.lang, voiceOf(l, p.lang)), j = jobOf('speak');
+  b.innerHTML = l.keep ? '' : `<div class="stack"><div class="row between wrap"><span class="tag ${STATE[st][1]}">${STATE[st][0]}</span><span class="mut sm">${v ? esc(`${s.name}: ${v.name}`) : 'No voice chosen'}</span></div>${f ? `<div class="fit"><div class="tr"><b style="width:${Math.min(100, (l.end - l.start) / Math.max(roomFor(l), t.clip.dur) * 100)}%"></b><i class="${f.k === 'bad' ? 'bad' : ''}" style="width:${Math.min(100, t.clip.dur / Math.max(roomFor(l), t.clip.dur) * 100)}%"></i></div><p class="sm ${f.k === 'bad' ? '' : 'mut'}">${esc(f.msg)}${t.clip.speed > (t.speed || 1) + .02 ? `. Spoken ${Math.round((t.clip.speed / (t.speed || 1) - 1) * 100)}% faster to fit.` : ''}${f.k === 'bad' ? ' Shorten the text, or give the line more time.' : ''}</p></div>` : ''}<div class="row">${j ? '<span class="spin"></span><span class="mut">Speaking</span>' : btn('sayLine', st === 'voiced' ? 'Speak again' : 'Speak this line', { c: st === 'voiced' ? '' : 'ai', i: 'voice', off: !t.text.trim() })}${t.clip ? btn('hearDub', 'Hear it', { i: 'play' }) : ''}${t.clip ? btn('hearIn', 'In the video', { i: 'film' }) : ''}</div></div>`;
+}
+
+/* ---------- Transport and track headers ---------- */
+function renderTransport() {
+  const p = P(), on = !!p && disk().ready, dub = canDub(p); $('#transport').innerHTML = `<div class="tcs"><span id="tcNow" class="tc">${tc(U.t)}</span> <span class="mut tot tc">/ ${tc(p?.info?.dur || 0)}</span></div><div class="c">${ib('toStart', 'start', 'Go to start', { off: !on })}${ib('back5', 'back', 'Back 5 seconds', { off: !on })}<button class="ib" id="playBtn" data-act="play" aria-label="${U.playing ? 'Pause' : 'Play'}" data-tip="${U.playing ? 'Pause' : 'Play'} (Space)" ${on ? '' : 'disabled'}>${ico(U.playing ? 'pause' : 'play')}</button>${ib('fwd5', 'fwd', 'Forward 5 seconds', { off: !on })}</div><div class="rt-r"><div class="seg" role="group" aria-label="Sound"><button data-act="hear" data-v="0" aria-pressed="${!S.ui.dubbed || !dub}" ${on ? '' : 'disabled'}>Original</button><button data-act="hear" data-v="1" aria-pressed="${S.ui.dubbed && dub}" ${dub ? '' : 'disabled'}>Dubbed</button></div></div>`;
+  const pv = $('#noVid'), d = p && disk(), j = p && jobOf('import'); pv.hidden = on && !(d.source && !d.source.found); if (!pv.hidden) pv.innerHTML = j ? `<h3>Opening the video</h3><div style="width:min(320px,80%)">${bar(j)}</div>` : `<h3>${d?.source ? 'The video has moved' : 'No video yet'}</h3><p>${d?.source ? `It is no longer at ${esc(d.source.path)}.` : 'Choose the video this project belongs to.'}</p>${btn('findVideo', 'Choose the video', { c: 'pri' })}`;
+}
+function renderHeads() {
+  const p = P(); if ($('#heads').contains(document.activeElement)) return; const m = p?.mix, h = Object.fromEntries(ROW), r = (k, t, b = '') => `<div class="hr" style="height:${h[k]}px"><span class="ell">${t}</span>${b}</div>`, v = k => `<input type="range" data-inp="mix" data-k="${k}" min="-40" max="6" step="1" value="${m[k]}" aria-label="Volume" data-tip="${dB(m[k])}">`;
+  $('#heads').innerHTML = p ? r('ruler', '') + r('film', 'Video') + r('orig', 'Original voices', disk().separated ? `<small>Where nothing is dubbed</small>${v('rest')}` : '') + r('back', disk().separated ? 'Music and effects' : '', disk().separated ? v('background') : '') + r('dub', p.lang ? esc(langName(p.lang)) : 'Dubbed voices', p.lang ? v('voice') : '') : ''; paint($('#heads'));
+}

@@ -18,36 +18,30 @@ async function api(method, path, body) {
   return r.body;
 }
 const act = async (fn, okMsg) => { try { await fn(); if (okMsg) toast(okMsg, 'ok'); return true; } catch (e) { toast(e.message, 'bad'); return false; } };
-window.SVARA_SAVE = (name, text) => T.invoke('save_file', { name, text }).then(done => done && toast(name + ' saved', 'ok'), e => toast(String(e), 'bad'));
+// (name, text) => T.invoke('save_file', { name, text }).then(done => done && toast(name + ' saved', 'ok'), e => toast(String(e), 'bad'));
 
 /* ---------- Project documents ---------- */
-// Voices travel with the project, including who gave permission. Ids are made unique so they can't replace a teammate's own.
-function toDoc(p) {
-  const ids = new Set(p.speakers.map(s => s.voice)); p.lines.forEach(l => Object.values(l.tr).forEach(t => { if (t.vs?.profile) ids.add(t.vs.profile); t.takes.forEach(k => ids.add(k.settings.profile)); }));
-  return { format: 1, project: p, voices: S.voices.filter(v => ids.has(v.id)) };
-}
-function uniqueVoices(p) {
-  const map = {}; toDoc(p).voices.forEach(v => { if (!v.shared) { const n = { ...JSON.parse(JSON.stringify(v)), id: 'vs' + crypto.randomUUID().replace(/-/g, ''), shared: 1 }; S.voices.push(n); map[v.id] = n.id; } });
-  p.speakers.forEach(s => { s.voice = map[s.voice] || s.voice; });
-  p.lines.forEach(l => Object.values(l.tr).forEach(t => { if (t.vs?.profile) t.vs.profile = map[t.vs.profile] || t.vs.profile; t.takes.forEach(k => { k.settings.profile = map[k.settings.profile] || k.settings.profile; }); }));
-}
+// Only the work travels: lines, times, translations and the choice of voice. The video, its sound and the voice clips stay on each computer.
+const toDoc = p => ({ format: 2, project: { ...p, lines: p.lines.map(l => ({ ...l, tr: Object.fromEntries(Object.entries(l.tr).map(([g, { clip, ...t }]) => [g, t])) })) } });
+const print = p => JSON.stringify({ ...toDoc(p).project, modified: 0, lang: 0, sid: 0 });
 // A shared document comes from someone else's computer. Only fields that are always escaped may hold markup characters.
-const FREE = new Set(['name', 'text', 'auto', 'label', 'holder', 'ref', 'texture', 'style', 'accent', 'emotion', 'delivery', 'path', 'loc', 'err', 'profile', 'model', 'file', 'group', 'date']);
+const FREE = new Set(['name', 'text']);
 function clean(v, key = '') {
   if (typeof v === 'string') return FREE.has(key) ? v : v.replace(/[<>"'&`]/g, '');
   if (Array.isArray(v)) return v.map(x => clean(x, key));
   if (v && typeof v === 'object') return Object.fromEntries(Object.entries(v).filter(([k]) => !/[<>"'&`]/.test(k) && k !== '__proto__').map(([k, x]) => [k, clean(x, k)]));
   return v;
 }
-const pidOf = id => Object.keys(cloud()).find(k => cloud()[k].id === id); // the local copy linked to a server project
+const pidOf = id => Object.keys(cloud()).find(k => cloud()[k].id === id) || S.projects.find(p => p.sid === id)?.id; // the local copy linked to a server project
 function adopt(id, r) { // put a downloaded project into the app
-  const d = clean(r.doc), p = d?.project; if (d?.format !== 1 || !p || !Array.isArray(p.tracks) || !Array.isArray(p.lines) || !Array.isArray(p.clips)) throw new Error('This project was made with a newer version of Svara. Update the app to open it.');
-  p.id = pidOf(id) || 'c' + id; p.name = r.name; p.touched = true;
-  (d.voices || []).forEach(v => { v.shared = 1; const i = S.voices.findIndex(x => x.id === v.id); if (i < 0) S.voices.push(v); else if (S.voices[i].shared) S.voices[i] = v; });
-  const i = S.projects.findIndex(x => x.id === p.id); if (i < 0) S.projects.push(p); else S.projects[i] = p;
-  cloud()[p.id] = { id, version: r.version, role: r.role, by: r.updated_by }; delete HIST[p.id]; touch(); return p;
+  const d = clean(r.doc), p = d?.project, list = Array.isArray; if (d?.format !== 2 || !p || !list(p.targets) || !list(p.lines) || !list(p.speakers)) throw new Error(d?.format === 1 ? 'This project was shared from Svara 1, which could not process real video. Share it again from this version.' : 'This project was made with a newer version of Svara. Update the app to open it.');
+  p.lines.forEach(l => { l.tr = l.tr || {}; l.text = String(l.text ?? ''); l.start = +l.start || 0; l.end = Math.max(l.start + .1, +l.end || 0); for (const t of Object.values(l.tr)) { delete t.clip; t.text = String(t.text ?? ''); } }); p.speakers.forEach(x => { x.voice = x.voice || {}; if (!/^#[0-9a-f]{6}$/i.test(x.color)) x.color = COLORS[0]; }); p.mix = { background: 0, voice: 0, rest: 0, ...p.mix };
+  p.id = pidOf(id) || 'c' + id; p.name = r.name; p.sid = id; const i = S.projects.findIndex(x => x.id === p.id); if (i < 0) S.projects.push(p); else { const own = S.projects[i]; if (own.targets.includes(own.lang) && p.targets.includes(own.lang)) p.lang = own.lang; S.projects[i] = p; }
+  attach(p); cloud()[p.id] = { id, version: r.version, role: r.role, by: r.updated_by }; SENT[p.id] = print(p); delete HIST[p.id]; touch(); queueSave(p.id); return p;
 }
-function drop(pid) { S.projects = S.projects.filter(p => p.id !== pid); S.open = S.open.filter(x => x !== pid); delete cloud()[pid]; if (S.active === pid) { if (U.playing) pause(); S.active = S.open.at(-1) || null; U.line = null; U.sel = []; U.focus = null; if (!S.active && S.page === 'studio') S.page = 'home'; } touch(); }
+const SENT = {};
+// A project that came from someone else is removed from this computer. One that was made here stays, just no longer shared.
+function drop(pid) { delete cloud()[pid]; if (pid.startsWith('c')) removeProject(pid); else queueSave(pid); touch(); }
 
 /* ---------- Sync: save soon after a change, check for others' changes ---------- */
 let pushT = 0, pushing = false;
@@ -57,23 +51,23 @@ async function pushAll() {
   try { for (const [pid, l] of Object.entries(cloud())) if (l.dirty && !l.conflict) await push(pid, l); } finally { pushing = false; renderStatus(); }
 }
 async function push(pid, l, force) {
-  const p = S.projects.find(x => x.id === pid); if (!p) return; l.dirty = false; C.sync = 'Syncing'; renderStatus();
-  try { const r = await api('PUT', '/v1/projects/' + l.id, { name: p.name, doc: toDoc(p), base_version: force || l.version }); l.version = r.version; l.conflict = false; C.sync = 'Synced'; queueSave(); }
+  const p = S.projects.find(x => x.id === pid); if (!p) return; l.dirty = false; const now = print(p); if (!force && SENT[pid] === now) { C.sync = 'Synced'; renderStatus(); return; } C.sync = 'Syncing'; renderStatus();
+  try { const r = await api('PUT', '/v1/projects/' + l.id, { name: p.name, doc: toDoc(p), base_version: force || l.version }); l.version = r.version; SENT[pid] = now; l.conflict = false; C.sync = 'Synced'; queueSave(); }
   catch (e) { if (e.status === 404) return lost(pid); l.dirty = true; C.sync = e.status === 0 ? 'Offline, will sync later' : 'Not synced'; if (e.status === 409) conflict(pid, l, e.body); else if (e.status === 403) { l.role = 'viewer'; l.dirty = false; toast('You can now only view ' + p.name + '. Your last change was not shared.', 'warn'); refresh(); } else if (e.status) toast(e.message, 'bad'); }
 }
-function lost(pid) { const n = S.projects.find(p => p.id === pid)?.name; drop(pid); queueSave(); refresh(); toast(`${n} is no longer shared with you, so it was removed from this computer.`, 'warn'); }
+function lost(pid) { const n = S.projects.find(p => p.id === pid)?.name, own = !pid.startsWith('c'); drop(pid); refresh(); toast(own ? `${n} is no longer shared. Your copy on this computer stays.` : `${n} is no longer shared with you, so it was removed from this computer.`, 'warn'); }
 function conflict(pid, l, b) {
   l.conflict = true; const p = S.projects.find(x => x.id === pid);
   const d = dialog(dlg('Two people changed this project', `<p>${esc(b.updated_by || 'A teammate')} saved <b>${esc(p.name)}</b> ${ago(+new Date(b.updated_at)).toLowerCase()}, while you were also editing it.</p><p class="mut">Nothing is lost either way. The version you don’t pick is kept.</p>`, `<button type="button" class="btn" data-k="mine">Use mine, keep theirs in history</button><button type="button" class="btn pri" data-k="theirs">Use theirs, keep mine as a copy</button>`, 'div'));
   d.addEventListener('cancel', e => e.preventDefault());
   $$('[data-k]', d).forEach(x => x.onclick = async () => { d.close(); if (x.dataset.k === 'mine') { await push(pid, l, b.version); refresh(); return; }
-    await act(async () => { const r = await api('GET', '/v1/projects/' + l.id), copy = JSON.parse(JSON.stringify(p)); copy.id = uid('p'); copy.name = p.name + ' (my changes)'; const open = S.active === pid; adopt(l.id, r); C.sync = 'Synced'; S.projects.push(copy); if (open) openProject(pid); }, 'Opened the shared version. Yours is saved as a copy.'); refresh(); queueSave(); });
+    await act(async () => { const r = await api('GET', '/v1/projects/' + l.id), copy = JSON.parse(JSON.stringify(p)); copy.id = uid('p'); copy.name = p.name + ' (my changes)'; delete copy.sid; const open = S.active === pid; adopt(l.id, r); C.sync = 'Synced'; S.projects.push(copy); queueSave(copy.id); if (open) openProject(pid); }, 'Opened the shared version. Yours is saved as a copy.'); refresh(); queueSave(); });
   d.querySelector('[data-close]')?.remove();
 }
 async function pull() {
-  if (!C.st.signed_in || pushing) return; const pid = S.active, l = link(pid); if (!l || l.dirty || l.conflict || editing || holding || TL.drag || live().some(j => j.pid === pid) || $('dialog[open]')) return;
+  if (!C.st.signed_in || pushing) return; const pid = S.active, l = link(pid); if (!l || l.dirty || l.conflict || typed || TL.drag || live().some(j => j.pid === pid) || $('dialog[open]')) return;
   try { const r = await api('GET', `/v1/projects/${l.id}?since=${l.version}`); if (S.active !== pid || l.dirty) return; if (r.role !== l.role) { l.role = r.role; refresh(); }
-    if (r.doc) { const t = U.t, line = U.line; if (U.playing) pause(); adopt(l.id, r); U.t = Math.min(t, ix().dur); U.sel = []; U.line = LN(line) ? line : null; if (!U.line) U.focus = null; refresh(); toast(`Updated with changes from ${r.updated_by || 'a teammate'}.`, 'ok'); queueSave(); } C.sync = 'Synced'; renderStatus(); }
+    if (r.doc) { adopt(l.id, r); if (!LN(U.line)) U.line = null; else renderInsp(true); refresh(); toast(`Updated with changes from ${r.updated_by || 'a teammate'}.`, 'ok'); queueSave(); } C.sync = 'Synced'; renderStatus(); }
   catch (e) { if (e.status === 404) lost(pid); else if (e.status === 0) { C.sync = 'Offline'; renderStatus(); } }
 }
 setInterval(pull, 15000); setInterval(() => { if (Object.values(cloud()).some(l => l.dirty && !l.conflict)) pushAll(); }, 20000);
@@ -92,16 +86,16 @@ ACT.signIn = () => {
   d.addEventListener('close', () => { if (!C.st.signed_in) T.invoke('cancel_sign_in').catch(() => {}); });
 };
 ACT.signOut = async () => {
-  await pushAll(); const un = Object.entries(cloud()).filter(([, l]) => l.dirty).length, fin = async () => { await T.invoke('sign_out').catch(() => {}); Object.keys(cloud()).forEach(drop); S.voices = S.voices.filter(v => !v.shared); S.cloudUser = null; C.st = { ...C.st, signed_in: false }; C.me = null; C.list = []; C.sync = ''; if (S.page === 'team') S.page = 'home'; save(false); refresh(); toast('Signed out. Shared projects were removed from this computer.', 'ok'); };
+  await pushAll(); const un = Object.entries(cloud()).filter(([, l]) => l.dirty).length, fin = async () => { await T.invoke('sign_out').catch(() => {}); Object.keys(cloud()).forEach(drop); S.cloudUser = null; C.st = { ...C.st, signed_in: false }; C.me = null; C.list = []; C.sync = ''; if (S.page === 'team') S.page = 'home'; save(); refresh(); toast('Signed out. Projects shared by others were removed from this computer.', 'ok'); };
   if (un) confirmBox('Sign out with unsynced changes?', `${plural(un, 'shared project')} ${un === 1 ? 'has' : 'have'} changes that haven’t reached the server. They will be lost.`, 'Sign out anyway', () => { fin(); }); else fin();
 };
-ACT.account = e => { const r = e.getBoundingClientRect(); openMenu([{ hd: `${C.me.name}, ${C.me.email}` }, { hd: `${C.me.org.name}, ${ROLE[C.me.role].toLowerCase()}` }, '-', ['Team', () => go('team'), { icon: 'users' }], ['Sign out', () => ACT.signOut(), { icon: 'out' }]], r.right - 220, r.bottom + 4, e); };
+ACT.account = e => { const r = e.getBoundingClientRect(); openMenu([{ hd: `${C.me.name}, ${C.me.email}` }, { hd: `${C.me.org.name}, ${ROLE[C.me.role].toLowerCase()}` }, '-', ['Team', () => goTo('team'), { icon: 'users' }], ['Sign out', () => ACT.signOut(), { icon: 'out' }]], r.right - 220, r.bottom + 4, e); };
 
 /* ---------- Sharing ---------- */
 ACT.share = async () => {
   const p = P(); if (!p) return; if (!C.me) return ACT.signIn(); const l = link();
-  if (!l) return confirmLike('Share ' + p.name + '?', `This puts the project on ${C.me.org.name}’s server: its lines, timings, translations, mix and voice profiles with their permission records. Your video and audio files stay on this computer. Only people you choose can open it.`, 'Put on server', () => { act(async () => {
-    p.touched = true; uniqueVoices(p); const r = await api('POST', '/v1/projects', { name: p.name, doc: toDoc(p) }); cloud()[p.id] = { id: r.id, version: r.version, role: 'owner' }; C.sync = 'Synced'; save(false); refresh(); await loadList(); shareDialog(); }); });
+  if (!l) return confirmLike('Share ' + p.name + '?', `This puts the project on ${C.me.org.name}’s server: its lines, times, translations and voice choices. Your video, its sound and the voice clips stay on this computer, so each person needs their own copy of the video. Only people you choose can open it.`, 'Put on server', () => { act(async () => {
+    const r = await api('POST', '/v1/projects', { name: p.name, doc: toDoc(p) }); cloud()[p.id] = { id: r.id, version: r.version, role: 'owner' }; p.sid = r.id; SENT[p.id] = print(p); C.sync = 'Synced'; queueSave(p.id); refresh(); await loadList(); shareDialog(); }); });
   shareDialog();
 };
 async function shareDialog() {
@@ -120,7 +114,7 @@ async function historyDialog() {
   const d = dialog(dlg('Version history', `<p class="mut">The last 50 saves of ${esc(p.name)}. Restoring adds a new version, so nothing is overwritten.</p><ul>${v.map((x, i) => `<li class="row" style="padding:7px 0;border-top:1px solid var(--line)"><span class="num" style="width:44px">${x.version}</span><span class="grow">${esc(x.saved_by || 'Unknown')} <span class="mut">${new Date(x.saved_at).toLocaleString()}</span></span>${i ? (canEdit(l) ? `<button type="button" class="btn s" data-v="${x.version}">Restore</button>` : '') : '<span class="tag ok">Current</span>'}</li>`).join('')}</ul>`, '<button type="button" class="btn pri" data-close>Close</button>', 'div'));
   $$('[data-v]', d).forEach(b => b.onclick = () => { d.close(); act(async () => { await api('POST', `/v1/projects/${l.id}/versions/${b.dataset.v}/restore`); adopt(l.id, await api('GET', '/v1/projects/' + l.id)); openProject(pidOf(l.id)); }, `Version ${b.dataset.v} restored.`); });
 }
-ACT.openCloud = e => act(async () => { const id = e.dataset.id, has = pidOf(id); if (has) return openProject(has); const p = adopt(id, await api('GET', '/v1/projects/' + id)); openProject(p.id); });
+ACT.openCloud = e => act(async () => { const id = e.dataset.id, has = pidOf(id); if (has && link(has)) return openProject(has); const mine = has && S.projects.find(p => p.id === has), was = mine && print(mine), old = mine && JSON.stringify(mine), p = adopt(id, await api('GET', '/v1/projects/' + id)); if (mine && was !== print(p)) { const k = JSON.parse(old); k.id = uid('p'); k.name += ' (from this computer)'; delete k.sid; S.projects.push(k); queueSave(k.id); toast('The shared version was opened. Changes you made while signed out are kept as a separate copy.', 'warn'); } openProject(p.id); });
 ACT.refreshCloud = () => act(async () => { await loadList(); refresh(); });
 
 /* ---------- Team page ---------- */
@@ -145,16 +139,17 @@ CHG.tgAdd = e => { if (e.value) act(() => api('PUT', `/v1/groups/${e.dataset.id}
 
 /* ---------- Hooks into the editor ---------- */
 ICON.user = '<circle cx="8" cy="5.2" r="2.7"/><path d="M2.8 14c.3-3.2 2.4-4.8 5.200-4.800s4.900 1.600 5.200 4.800"/>';
-NAV.splice(4, 0, ['team', 'Team', 'users']);
-const wrap = (f, g) => (...a) => g(f, ...a);
-commit = wrap(commit, (f, label, before) => { if (!canEdit(link())) { swap(before); toast('You can only view this project. Ask its owner for edit access.', 'warn'); return; } f(label, before); mark(); });
-undo = wrap(undo, f => { f(); mark(); }); redo = wrap(redo, f => { f(); mark(); }); ACT.undo = () => undo(); ACT.redo = () => redo();
-go = wrap(go, (f, pg) => { f(pg); if (pg === 'team') loadTeam(); if ((pg === 'home' || pg === 'projects') && C.me) loadList().then(() => S.page === pg && refresh(), () => {}); }); ACT.page = e => go(e.dataset.page);
-renderMenubar = wrap(renderMenubar, f => { f(); $('.guidebtn')?.insertAdjacentHTML('beforebegin', C.me ? `<button class="btn s quiet" id="acct" data-act="account" aria-haspopup="menu" aria-label="Account: ${esc(C.me.name)}">${ico('users')}<span class="opt">${esc(C.me.org.name)}</span></button>` : btn('signIn', 'Sign in', { c: 's quiet', i: 'users' })); });
+NAV.splice(3, 0, ['team', 'Team', 'users']);
+const wrap = (f, g) => (...a) => g(f, ...a), viewOnly = () => { if (canEdit(link())) return false; toast('You can only view this project. Ask its owner for edit access.', 'warn'); return true; };
+commit = wrap(commit, (f, label, before) => { if (viewOnly()) { swap(before); return; } f(label, before); });
+changed = wrap(changed, (f, p = P()) => { f(p); if (p) mark(p.id); });
+undo = wrap(undo, f => { f(); mark(); }); redo = wrap(redo, f => { f(); mark(); });
+translate = wrap(translate, (f, ...a) => viewOnly() ? Promise.resolve(false) : f(...a));
+goTo = pg => { go(pg); if (pg === 'team') loadTeam(); if (pg === 'home' && C.me) loadList().then(() => S.page === pg && refresh(), () => {}); };
+renderMenubar = wrap(renderMenubar, f => { f(); $('#acctSlot').innerHTML = C.me ? `<button class="btn s quiet" id="acct" data-act="account" aria-haspopup="menu" aria-label="Account: ${esc(C.me.name)}">${ico('users')}<span class="opt">${esc(C.me.org.name)}</span></button>` : btn('signIn', 'Sign in', { c: 's quiet', i: 'users' }); });
 renderPTool = wrap(renderPTool, f => { f(); const l = link(); $('#ptool .exp')?.insertAdjacentHTML('beforebegin', (l && !canEdit(l) ? '<span class="tag">View only</span>' : '') + (P() ? btn('share', l ? 'Shared' : 'Share', { i: 'users', c: 'shr', tip: l ? 'See and change who has access' : 'Share with people in your organization' }) : '')); });
 renderStatus = wrap(renderStatus, f => { f(); if (link() && C.sync) $('#stTime')?.insertAdjacentHTML('beforebegin', `<span id="syncSt">${esc(C.sync)}</span>`); });
-MENUS.File = wrap(MENUS.File, f => { const m = f(); m.splice(6, 0, ['Share…', () => ACT.share(), { icon: 'users', disabled: !P() }]); return m; });
 const shared = () => { if (!C.me) return ''; const on = new Set(Object.values(cloud()).map(l => l.id)); return `<section class="panel"><div class="hd"><h2>Shared in ${esc(C.me.org.name)}</h2>${btn('refreshCloud', 'Refresh', { c: 's quiet' })}</div>${C.list.length ? `<div class="tw"><table class="rt"><thead><tr><th>Project</th><th>Access</th><th>Last change</th><th>Status</th><th></th></tr></thead><tbody>${C.list.map(p => `<tr><td><b>${esc(p.name)}</b></td><td>${ROLE[p.role]}</td><td class="mut">${ago(+new Date(p.updated_at))}${p.updated_by ? ' by ' + esc(p.updated_by) : ''}</td><td><span class="tag ${on.has(p.id) ? 'ok' : ''}">${on.has(p.id) ? 'On this computer' : 'On the server'}</span></td><td class="act">${btn('openCloud', 'Open', { c: 's', d: `data-id="${p.id}"` })}</td></tr>`).join('')}</tbody></table></div>` : '<div class="bd mut">Nothing is shared yet. Open a project and choose Share.</div>'}</section>`; };
-for (const k of ['home', 'projects']) PAGES[k] = wrap(PAGES[k], f => f() + shared());
-start();
+PAGES.home = wrap(PAGES.home, f => f() + shared());
+window.SVARA_CLOUD = start;
 })();
