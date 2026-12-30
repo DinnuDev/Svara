@@ -2,7 +2,12 @@
 # checks that the app starts, and keeps the installers to download.
 name: Installer scripts
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      save:
+        description: Save the installers in the repository, under builds/
+        type: boolean
+        default: false
   push: { branches: [main], paths: ["installer/**", ".github/workflows/installer-scripts.yml"] }
 permissions: { contents: read }
 concurrency: { group: installer-scripts, cancel-in-progress: true }
@@ -66,3 +71,31 @@ jobs:
           name: svara-${{ matrix.name }}-UNSIGNED
           path: installer/output/*
           if-no-files-found: error
+
+  # Only when asked for: commits the three tested installers to builds/v<version>.
+  save:
+    if: inputs.save
+    needs: build
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/built, merge-multiple: true }
+      - name: Add them to builds
+        run: |
+          version=$(jq -r .version desktop/src-tauri/tauri.conf.json)
+          dir="builds/v$version"
+          if [ -e "$dir" ]; then
+            echo "::error::$dir already exists. Raise the version first, so a published installer never changes."
+            exit 1
+          fi
+          mkdir -p "$dir"
+          cp /tmp/built/*.exe /tmp/built/*.dmg /tmp/built/*.deb "$dir/"
+          test "$(ls "$dir" | wc -l)" = 3
+          (cd "$dir" && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$dir"
+          git commit -m "Add Svara $version installers"
+          git push
