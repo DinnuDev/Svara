@@ -1,0 +1,11 @@
+{
+  "name": "svara-ui",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "@fontsource/ibm-plex-sans": "^5", "@fontsource/ibm-plex-sans-condensed": "^5",
+    "@fontsource/noto-sans-telugu": "^5", "@fontsource/noto-sans-tamil": "^5", "@fontsource/noto-sans-kannada": "^5", "@fontsource/noto-sans-malayalam": "^5",
+    "@fontsource/noto-sans-bengali": "^5", "@fontsource/noto-sans-gujarati": "^5", "@fontsource/noto-sans-gurmukhi": "^5", "@fontsource/noto-sans-devanagari": "^5"
+  }
+}
