@@ -1,5 +1,5 @@
 # Runs the scripts in installer/ on real Windows, macOS and Linux machines, installs each result,
-# checks that the app starts, and keeps the installers to download.
+# lets it dub a sample video from start to finish, and keeps the installers to download.
 name: Installer scripts
 on:
   workflow_dispatch:
@@ -45,6 +45,16 @@ jobs:
           if ($p.HasExited) { throw "Svara closed by itself with code $($p.ExitCode)" }
           "Svara is running"
           Stop-Process $p
+      - name: Dub a video on Windows
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          $o = New-Item -ItemType Directory "$env:RUNNER_TEMP\check"
+          $env:SVARA_DATA = "$env:RUNNER_TEMP\data"; $env:SVARA_CHECK = "$pwd\tests\sample-hindi.mp4"; $env:SVARA_CHECK_OUT = "$o"; $env:SVARA_CHECK_AUTO = "1"
+          $p = Start-Process "$env:LOCALAPPDATA\Svara\svara.exe" -PassThru
+          if (-not $p.WaitForExit(1200000)) { Stop-Process $p }
+          Get-Content "$o\check.txt" -Encoding utf8
+          if ((Get-Content "$o\check.txt")[-1] -ne "PASSED") { exit 1 }
       - name: Install and start on macOS
         if: matrix.name == 'macos'
         run: |
@@ -57,6 +67,16 @@ jobs:
           kill -0 $!
           echo "Svara is running"
           kill $!
+      - name: Dub a video on macOS
+        if: matrix.name == 'macos'
+        run: |
+          mkdir "$RUNNER_TEMP/check"
+          export SVARA_DATA="$RUNNER_TEMP/data" SVARA_CHECK="$PWD/tests/sample-hindi.mp4" SVARA_CHECK_OUT="$RUNNER_TEMP/check" SVARA_CHECK_AUTO=1
+          /Applications/Svara.app/Contents/MacOS/svara &
+          for i in $(seq 240); do sleep 5; kill -0 $! 2>/dev/null || break; done
+          kill $! 2>/dev/null || true
+          cat "$RUNNER_TEMP/check/check.txt"
+          test "$(tail -1 "$RUNNER_TEMP/check/check.txt")" = PASSED
       - name: Install and start on Linux
         if: matrix.name == 'linux'
         run: |
@@ -66,6 +86,16 @@ jobs:
           pgrep -x svara
           echo "Svara is running"
           pkill -x svara
+      - name: Dub a video on Linux
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1 --load=module-null-sink
+          mkdir /tmp/check
+          export SVARA_DATA=/tmp/data SVARA_CHECK="$PWD/tests/sample-hindi.mp4" SVARA_CHECK_OUT=/tmp/check SVARA_CHECK_AUTO=1
+          xvfb-run -a dbus-run-session -- timeout 1200 svara || true
+          cat /tmp/check/check.txt
+          test "$(tail -1 /tmp/check/check.txt)" = PASSED
       - uses: actions/upload-artifact@v4
         with:
           name: svara-${{ matrix.name }}-UNSIGNED
