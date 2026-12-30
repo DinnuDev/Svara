@@ -9,6 +9,7 @@ Video dubbing workstation: a desktop app, and an optional server for team sign-i
 | `server/` | Sign-in, organizations and sharing (Rust, PostgreSQL) |
 | `deploy/` | Docker setup with automatic https |
 | `installer/` | Scripts that build an installer for Windows, macOS or Linux |
+| `builds/` | [Ready-made installers](builds) for Windows, macOS and Linux |
 | `docs/` | [Server setup](docs/server-setup.md), [certificates](docs/certificates.md) |
 
 ## Status
