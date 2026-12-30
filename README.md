@@ -1,21 +1,49 @@
 # Svara
 
-Video dubbing workstation: a desktop app, and an optional server for team sign-in and sharing.
+A desktop app that dubs video into other languages, on your own computer. It finds who speaks when, writes down every line, translates it, speaks it with a new voice and mixes that with the original music and effects. The original video is never changed.
+
+An optional server adds team sign-in and project sharing.
 
 | Folder | What it is |
 |---|---|
-| `ui/` | The interface. One source builds both the browser prototype and the desktop app. |
-| `desktop/` | The installable app (Tauri 2, Rust) |
+| `ui/` | The interface |
+| `desktop/` | The app and its speech engine (Tauri 2, Rust) |
+| `packs/` | [Language packs](packs), one file per language, downloaded by the app |
 | `server/` | Sign-in, organizations and sharing (Rust, PostgreSQL) |
 | `deploy/` | Docker setup with automatic https |
 | `installer/` | Scripts that build an installer for Windows, macOS or Linux |
 | `builds/` | [Ready-made installers](builds) for Windows, macOS and Linux |
 | `docs/` | [Server setup](docs/server-setup.md), [certificates](docs/certificates.md) |
 
-## Status
+## Languages
 
-Real: sign-in, organizations, groups, project sharing, sync, version history, installers.
-Simulated: speech recognition, translation, voices, model and language downloads, and video export.
+The app starts empty. It downloads the speech tools once (about 0.8 GB), and each language when you first use it (0.1 to 0.6 GB). After that it works offline.
+
+| | Languages |
+|---|---|
+| Understands, translates and speaks | English, Hindi, Telugu, Tamil, Bengali, Marathi, Gujarati, Spanish, French, German, Japanese, Korean, Arabic |
+| Understands and speaks, but you add the translation | Kannada, Malayalam |
+| Understands only | Punjabi |
+
+## Limits
+
+- Voices are ready-made. The app suggests one close in pitch to each speaker, but it does not copy the original person's voice.
+- Speech recognition and translation make mistakes. Check every line before you publish.
+- Emotion, singing and lip movement are not reproduced.
+- Everything runs on the processor. On a slower computer, finding the dialogue takes about as long as the video itself, and speech recognition needs about 3 GB of free memory.
+- Subtitles inside the original video are not carried over to an export.
+
+## Licenses of the parts it downloads
+
+Before using dubbed video commercially, check these:
+
+| Part | License |
+|---|---|
+| Translation (VoxNexus MT) | Free for personal, academic and non-commercial use. A business with yearly revenue up to 1 million US dollars must register with VoxNexus first; a larger one needs a paid license. The app shows these terms before the download. |
+| Voices: Supertonic | OpenRAIL-M, which forbids some harmful uses |
+| Voices: Google and Venkatesh | CC BY-SA 4.0 and CC BY 4.0, which ask for credit |
+| Speech recognition, speaker detection, separation | MIT and Apache 2.0 |
+| FFmpeg, eSpeak NG | GPL 3.0, downloaded separately and not part of the installer |
 
 ## Run it
 
@@ -53,6 +81,8 @@ cd server && cargo test && DATABASE_ADMIN_URL=<empty database> node tests/e2e.mj
 cd desktop/src-tauri && cargo test
 ```
 
+To let the app dub a sample video by itself, start it with `SVARA_CHECK_AUTO=1`, `SVARA_CHECK=tests/sample-hindi.mp4` and `SVARA_CHECK_OUT=<folder>`, plus `SVARA_DATA=<empty folder>` to keep it away from your own projects. The result is in `check.txt`. The **Installer scripts** workflow does this on Windows, macOS and Linux.
+
 ## How organizations are kept apart
 
 1. Every table has row-level security. The server's database user can't bypass it, and the server refuses to start with one that can.
@@ -65,4 +95,3 @@ cd desktop/src-tauri && cargo test
 - Video and audio files aren't uploaded. Teammates need their own copy of the media.
 - No request rate limiting. Add it at your proxy or firewall before opening the server to the internet.
 - No automatic account removal (SCIM), automatic app updates, or self-service organization sign-up.
-- Projects are still kept in the app's own web storage on each computer, which holds roughly 5 MB. Moving them to files comes next.
