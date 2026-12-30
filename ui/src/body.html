@@ -1,0 +1,41 @@
+<body>
+<div id="app">
+  <header id="menubar"></header>
+  <nav id="nav" aria-label="Primary"></nav>
+  <main id="main">
+    <div id="page" class="page" hidden></div>
+    <section id="studio" hidden aria-label="Dubbing studio">
+      <div id="ptool" role="toolbar" aria-label="Project toolbar"></div>
+      <div id="panebar" role="tablist" aria-label="Studio panels"></div>
+      <div id="work">
+        <div id="upper">
+          <section class="pane" id="leftPane" aria-label="Project browser"><div class="ptabs" role="tablist" id="leftTabs"></div><div id="leftHead"></div><div class="pbody" id="leftBody"></div></section>
+          <div class="split v" data-split="left" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize browser"></div>
+          <section class="pane" id="previewPane" aria-label="Video preview">
+            <div id="stage"><div id="frame"><canvas id="pv"></canvas><video id="vid" playsinline hidden></video><div id="sub" dir="auto"></div></div></div>
+            <div id="transport"></div>
+          </section>
+        </div>
+        <div class="split h" data-split="upper" role="separator" aria-orientation="horizontal" tabindex="0" aria-label="Resize timeline"></div>
+        <section class="pane" id="lower" aria-label="Timeline and mixer">
+          <div class="tltool" id="tltool" role="toolbar" aria-label="Timeline tools"></div>
+          <canvas id="mini" aria-label="Whole project overview. Click to move the view."></canvas>
+          <div id="tlScroll"><div id="tlInner">
+            <div id="tlWrap"><canvas id="tl" tabindex="0" role="application" aria-label="Timeline. Up and down arrows select the previous or next dialogue line; left and right move the playhead."></canvas><div id="ph"></div></div>
+            <div id="heads"></div>
+          </div></div>
+          <div id="mixer" hidden></div>
+        </section>
+      </div>
+      <div class="split v" data-split="right" role="separator" aria-orientation="vertical" tabindex="0" aria-label="Resize inspector"></div>
+      <aside class="pane" id="insp" aria-label="Inspector"></aside>
+    </section>
+  </main>
+  <aside id="guide" hidden aria-label="Dubbing workflow"></aside>
+  <footer id="status"></footer>
+</div>
+<div id="jobs" hidden></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<div id="tip" hidden></div>
+<div id="live" class="vh" aria-live="polite"></div>
+<input type="file" id="filePick" multiple hidden accept="video/*,audio/*,.mkv,.avi,.flac,.m4a,.aac">
