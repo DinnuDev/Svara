@@ -174,7 +174,7 @@ unsafe fn analyze(lib: &Path, ffmpeg: &Path, dir: &Path, separate: &Path, segmen
     c.model_config.whisper.language = st.s(""); c.model_config.whisper.task = st.s("transcribe"); c.model_config.whisper.tail_paddings = -1;
     c.model_config.num_threads = threads(); c.model_config.provider = cpu; c.decoding_method = st.s("greedy_search");
     let rec = l.SherpaOnnxCreateOfflineRecognizer(&c);
-    if rec.is_null() { return Err("The speech recognition model couldn't be opened. It needs about 2 GB of free memory.".into()); }
+    if rec.is_null() { return Err("The speech recognition model couldn't be opened. It needs about 3 GB of free memory.".into()); }
     let opts: Vec<(CString, CString)> = [("max_tokens_per_second", "40"), ("max_context_tokens", "448")].iter().map(|(a, b)| (CString::new(*a).unwrap(), CString::new(*b).unwrap())).collect();
     let hear = |audio: &[f32], lang: Option<&str>| -> (String, String) {
         let s = l.SherpaOnnxCreateOfflineStream(rec);
