@@ -3,7 +3,9 @@
 //   desktop/dist/       the desktop interface, with bundled fonts and team features
 import fs from 'node:fs';
 import path from 'node:path';
-const R = path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')), rd = f => fs.readFileSync(path.join(R, f), 'utf8');
+import { fileURLToPath } from 'node:url';
+// Windows checkouts may use CRLF line endings; everything below expects LF.
+const R = path.dirname(fileURLToPath(import.meta.url)), rd = f => fs.readFileSync(path.join(R, f), 'utf8').replace(/\r\n/g, '\n');
 const js = fs.readdirSync(path.join(R, 'src')).filter(f => /^\d+_.*\.js$/.test(f)).sort().map(f => rd('src/' + f)).join('\n');
 const head = rd('src/head.html'), body = rd('src/body.html');
 fs.mkdirSync(path.join(R, 'out'), { recursive: true });
@@ -19,7 +21,7 @@ fs.writeFileSync(path.join(D, 'fonts.css'), css);
 fs.copyFileSync(path.join(R, 'node_modules/@fontsource/ibm-plex-sans/LICENSE'), path.join(D, 'fonts/LICENSE-IBM-Plex.txt'));
 fs.copyFileSync(path.join(R, 'node_modules/@fontsource/noto-sans-telugu/LICENSE'), path.join(D, 'fonts/LICENSE-Noto.txt'));
 fs.writeFileSync(path.join(D, 'app.js'), `'use strict';\n${js}`);
-fs.copyFileSync(path.join(R, 'src/cloud.js'), path.join(D, 'cloud.js'));
+fs.writeFileSync(path.join(D, 'cloud.js'), rd('src/cloud.js'));
 const dh = head.replace(/<link rel="preconnect"[^>]*>\n/, '').replace(/<link rel="stylesheet" href="https:[^>]*>/, '<link rel="stylesheet" href="fonts.css">').replace(/<meta name="claude:search"[^>]*>\n/, '');
 if (/https?:\/\/fonts/.test(dh)) throw new Error('A web font link is left in the desktop build');
 fs.writeFileSync(path.join(D, 'index.html'), `${dh}${body}<script src="app.js"></script>\n<script src="cloud.js"></script>\n</body>\n</html>\n`);
