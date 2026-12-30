@@ -1,0 +1,176 @@
+{
+  "format": 1,
+  "core": "core.json",
+  "languages": [
+    {
+      "id": "en",
+      "name": "English",
+      "native": "English",
+      "file": "en.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 531766821
+    },
+    {
+      "id": "hi",
+      "name": "Hindi",
+      "native": "हिन्दी",
+      "file": "hi.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 658968493
+    },
+    {
+      "id": "te",
+      "name": "Telugu",
+      "native": "తెలుగు",
+      "file": "te.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 603038618
+    },
+    {
+      "id": "ta",
+      "name": "Tamil",
+      "native": "தமிழ்",
+      "file": "ta.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 483207301
+    },
+    {
+      "id": "kn",
+      "name": "Kannada",
+      "native": "ಕನ್ನಡ",
+      "file": "kn.json",
+      "recognize": true,
+      "translate": false,
+      "voice": true,
+      "size": 80224141
+    },
+    {
+      "id": "ml",
+      "name": "Malayalam",
+      "native": "മലയാളം",
+      "file": "ml.json",
+      "recognize": true,
+      "translate": false,
+      "voice": true,
+      "size": 199826153
+    },
+    {
+      "id": "bn",
+      "name": "Bengali",
+      "native": "বাংলা",
+      "file": "bn.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 483200786
+    },
+    {
+      "id": "mr",
+      "name": "Marathi",
+      "native": "मराठी",
+      "file": "mr.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 483189674
+    },
+    {
+      "id": "gu",
+      "name": "Gujarati",
+      "native": "ગુજરાતી",
+      "file": "gu.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 483197435
+    },
+    {
+      "id": "pa",
+      "name": "Punjabi",
+      "native": "ਪੰਜਾਬੀ",
+      "file": "pa.json",
+      "recognize": true,
+      "translate": false,
+      "voice": false,
+      "size": 0
+    },
+    {
+      "id": "es",
+      "name": "Spanish",
+      "native": "Español",
+      "file": "es.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 531766821
+    },
+    {
+      "id": "fr",
+      "name": "French",
+      "native": "Français",
+      "file": "fr.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 531766821
+    },
+    {
+      "id": "de",
+      "name": "German",
+      "native": "Deutsch",
+      "file": "de.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 531766821
+    },
+    {
+      "id": "ja",
+      "name": "Japanese",
+      "native": "日本語",
+      "file": "ja.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 531766821
+    },
+    {
+      "id": "ko",
+      "name": "Korean",
+      "native": "한국어",
+      "file": "ko.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 531766821
+    },
+    {
+      "id": "zh",
+      "name": "Chinese",
+      "native": "中文",
+      "file": "zh.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 470080140
+    },
+    {
+      "id": "ar",
+      "name": "Arabic",
+      "native": "العربية",
+      "file": "ar.json",
+      "recognize": true,
+      "translate": true,
+      "voice": true,
+      "size": 531766821
+    }
+  ]
+}

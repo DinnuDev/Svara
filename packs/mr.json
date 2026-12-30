@@ -1,0 +1,48 @@
+{
+  "format": 1,
+  "id": "mr",
+  "name": "Marathi",
+  "native": "मराठी",
+  "recognize": "mr",
+  "translate": "mar_Deva",
+  "voices": [
+    {
+      "component": "voice-mr_IN-google-medium",
+      "engine": "vits",
+      "speakers": 9
+    }
+  ],
+  "components": [
+    {
+      "id": "voice-mr_IN-google-medium",
+      "name": "Voice: Google",
+      "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-mr_IN-google-medium.tar.bz2",
+      "strip": 1,
+      "size": 72945159,
+      "sha256": "60af72b16465faef2e7e8cedd064a12c264564ba441727bf4e6d4d5d91d87175",
+      "license": "Attribution-ShareAlike 4.0 International",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/mr/mr_IN/google/medium/MODEL_CARD"
+    },
+    {
+      "id": "espeak-data",
+      "name": "Pronunciation rules",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2",
+      "strip": 1,
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+      "size": 7252012,
+      "sha256": "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533"
+    },
+    {
+      "id": "translation",
+      "name": "Translation, 33 languages",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/mt-models/sherpa-onnx-voxnexus-mt-0.6b-int4.tar.bz2",
+      "strip": 1,
+      "license": "VoxNexus MT Community License 1.0 and Gemma Terms of Use",
+      "license_url": "https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B/blob/main/LICENSE",
+      "terms": "Free for personal, academic and non-commercial use. A business with yearly revenue up to 1 million US dollars must register with VoxNexus first. A larger one needs a paid license.",
+      "size": 402992503,
+      "sha256": "61e4beb2d6ab530a2eccbf47c247e3a1f8a199c58eaf7e9b8367cf6ffbec513c"
+    }
+  ]
+}

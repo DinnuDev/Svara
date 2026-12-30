@@ -1,0 +1,67 @@
+{
+  "format": 1,
+  "id": "ml",
+  "name": "Malayalam",
+  "native": "മലയാളം",
+  "recognize": "ml",
+  "translate": null,
+  "voices": [
+    {
+      "component": "voice-ml_IN-google-medium",
+      "engine": "vits",
+      "speakers": 38
+    },
+    {
+      "component": "voice-ml_IN-meera-medium",
+      "engine": "vits",
+      "speakers": 1
+    },
+    {
+      "component": "voice-ml_IN-arjun-medium",
+      "engine": "vits",
+      "speakers": 1
+    }
+  ],
+  "components": [
+    {
+      "id": "voice-ml_IN-google-medium",
+      "name": "Voice: Google",
+      "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-ml_IN-google-medium.tar.bz2",
+      "strip": 1,
+      "size": 72961910,
+      "sha256": "951c759bef035a4e5f6ff71483755298fad1053b62b943cd42fe2725c45e3c46",
+      "license": "Attribution-ShareAlike 4.0 International",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/ml/ml_IN/google/medium/MODEL_CARD"
+    },
+    {
+      "id": "voice-ml_IN-meera-medium",
+      "name": "Voice: Meera",
+      "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-ml_IN-meera-medium.tar.bz2",
+      "strip": 1,
+      "size": 59819469,
+      "sha256": "98e42cc256d4b58168566fe8995494b58ac2867e7ea5928e09f58438d89fecf4",
+      "license": "See URL",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/ml/ml_IN/meera/medium/MODEL_CARD"
+    },
+    {
+      "id": "voice-ml_IN-arjun-medium",
+      "name": "Voice: Arjun",
+      "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-ml_IN-arjun-medium.tar.bz2",
+      "strip": 1,
+      "size": 59792762,
+      "sha256": "d761a893ce93f75033fd9db87a6dfa6e14a77f04762e2b23c06b2d432119b883",
+      "license": "See URL",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/ml/ml_IN/arjun/medium/MODEL_CARD"
+    },
+    {
+      "id": "espeak-data",
+      "name": "Pronunciation rules",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2",
+      "strip": 1,
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+      "size": 7252012,
+      "sha256": "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533"
+    }
+  ]
+}

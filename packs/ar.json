@@ -1,0 +1,39 @@
+{
+  "format": 1,
+  "id": "ar",
+  "name": "Arabic",
+  "native": "العربية",
+  "recognize": "ar",
+  "translate": "arb_Arab",
+  "voices": [
+    {
+      "component": "voice-supertonic3",
+      "engine": "supertonic",
+      "lang": "ar",
+      "speakers": 10
+    }
+  ],
+  "components": [
+    {
+      "id": "voice-supertonic3",
+      "name": "Voices: 10 speakers, shared by 8 languages",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
+      "strip": 1,
+      "license": "OpenRAIL-M",
+      "license_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
+      "size": 128774318,
+      "sha256": "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427"
+    },
+    {
+      "id": "translation",
+      "name": "Translation, 33 languages",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/mt-models/sherpa-onnx-voxnexus-mt-0.6b-int4.tar.bz2",
+      "strip": 1,
+      "license": "VoxNexus MT Community License 1.0 and Gemma Terms of Use",
+      "license_url": "https://huggingface.co/voxnexusai/VoxNexus-MT-0.6B/blob/main/LICENSE",
+      "terms": "Free for personal, academic and non-commercial use. A business with yearly revenue up to 1 million US dollars must register with VoxNexus first. A larger one needs a paid license.",
+      "size": 402992503,
+      "sha256": "61e4beb2d6ab530a2eccbf47c247e3a1f8a199c58eaf7e9b8367cf6ffbec513c"
+    }
+  ]
+}

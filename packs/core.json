@@ -1,0 +1,188 @@
+{
+  "format": 1,
+  "components": [
+    {
+      "id": "speech-library",
+      "platform": "linux-x86_64",
+      "name": "Speech library",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-linux-x64-shared-lib.tar.bz2",
+      "strip": 1,
+      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
+      "size": 10803890,
+      "sha256": "aa6c181dc00285bb56ad0c9d7dcce77e536d44e265f96cb87da29cc8761ab242"
+    },
+    {
+      "id": "speech-library",
+      "platform": "macos-aarch64",
+      "name": "Speech library",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-osx-universal2-shared-lib.tar.bz2",
+      "strip": 1,
+      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
+      "size": 20618611,
+      "sha256": "d8d86685fdc42ee5b335d7bf1192b17d07a40bb53171d4dd9422b121befabce5"
+    },
+    {
+      "id": "speech-library",
+      "platform": "macos-x86_64",
+      "name": "Speech library",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-osx-universal2-shared-lib.tar.bz2",
+      "strip": 1,
+      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
+      "size": 20618611,
+      "sha256": "d8d86685fdc42ee5b335d7bf1192b17d07a40bb53171d4dd9422b121befabce5"
+    },
+    {
+      "id": "speech-library",
+      "platform": "windows-x86_64",
+      "name": "Speech library",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-win-x64-shared-MT-Release-lib.tar.bz2",
+      "strip": 1,
+      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
+      "size": 8720908,
+      "sha256": "895a0160132486804490370626028fc97eac9c2fa3fcf6284b838ebbe4d15050"
+    },
+    {
+      "id": "ffmpeg",
+      "platform": "linux-x86_64",
+      "name": "FFmpeg",
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-linux-x64",
+      "file": "ffmpeg",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/eugeneware/ffmpeg-static/blob/master/LICENSE",
+      "size": 79826272,
+      "sha256": "e7e7fb30477f717e6f55f9180a70386c62677ef8a4d4d1a5d948f4098aa3eb99"
+    },
+    {
+      "id": "ffmpeg",
+      "platform": "macos-aarch64",
+      "name": "FFmpeg",
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-arm64",
+      "file": "ffmpeg",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/eugeneware/ffmpeg-static/blob/master/LICENSE",
+      "size": 45568216,
+      "sha256": "a90e3db6a3fd35f6074b013f948b1aa45b31c6375489d39e572bea3f18336584"
+    },
+    {
+      "id": "ffmpeg",
+      "platform": "macos-x86_64",
+      "name": "FFmpeg",
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-darwin-x64",
+      "file": "ffmpeg",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/eugeneware/ffmpeg-static/blob/master/LICENSE",
+      "size": 78862176,
+      "sha256": "ebdddc936f61e14049a2d4b549a412b8a40deeff6540e58a9f2a2da9e6b18894"
+    },
+    {
+      "id": "ffmpeg",
+      "platform": "windows-x86_64",
+      "name": "FFmpeg",
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffmpeg-win32-x64",
+      "file": "ffmpeg.exe",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/eugeneware/ffmpeg-static/blob/master/LICENSE",
+      "size": 82797568,
+      "sha256": "04e1307997530f9cf2fe35cba2ca7e8875ca91da02f89d6c7243df819c94ad00"
+    },
+    {
+      "id": "ffprobe",
+      "platform": "linux-x86_64",
+      "name": "FFprobe",
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffprobe-linux-x64",
+      "file": "ffprobe",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/eugeneware/ffmpeg-static/blob/master/LICENSE",
+      "size": 79665792,
+      "sha256": "4f231a1960d83e403d08f7971e271707bec278a9ae18e21b8b5b03186668450d"
+    },
+    {
+      "id": "ffprobe",
+      "platform": "macos-aarch64",
+      "name": "FFprobe",
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffprobe-darwin-arm64",
+      "file": "ffprobe",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/eugeneware/ffmpeg-static/blob/master/LICENSE",
+      "size": 45528808,
+      "sha256": "bb2db6f5d8cef919da12fbf592119a987202a8c060a886f3cab091f9cab90b64"
+    },
+    {
+      "id": "ffprobe",
+      "platform": "macos-x86_64",
+      "name": "FFprobe",
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffprobe-darwin-x64",
+      "file": "ffprobe",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/eugeneware/ffmpeg-static/blob/master/LICENSE",
+      "size": 78780408,
+      "sha256": "fa3add0ce901f7241abe0dfc0155d958fc834aca3f8ce61f87cc712ae669c1e0"
+    },
+    {
+      "id": "ffprobe",
+      "platform": "windows-x86_64",
+      "name": "FFprobe",
+      "url": "https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1/ffprobe-win32-x64",
+      "file": "ffprobe.exe",
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/eugeneware/ffmpeg-static/blob/master/LICENSE",
+      "size": 82668032,
+      "sha256": "3a7e2dc003dc2cd1472827e4c7c4f056ae1ae0ae7c5bbc580c99b49827351ba4"
+    },
+    {
+      "id": "asr-turbo",
+      "name": "Speech recognition, accurate",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2",
+      "strip": 1,
+      "license": "MIT",
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "size": 563790207,
+      "sha256": "b11acbbcd660b44a8e0df33724feb5aaa709cf65668f2823d59f656312544f22"
+    },
+    {
+      "id": "asr-base",
+      "name": "Speech recognition, fast",
+      "optional": true,
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2",
+      "strip": 1,
+      "license": "MIT",
+      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
+      "size": 207557382,
+      "sha256": "911b2083efd7c0dca2ac3b358b75222660dc09fb716d64fbfc417ba6c99ff3de"
+    },
+    {
+      "id": "speakers-segment",
+      "name": "Speaker detection",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-segmentation-models/sherpa-onnx-pyannote-segmentation-3-0.tar.bz2",
+      "strip": 1,
+      "license": "MIT",
+      "license_url": "https://huggingface.co/pyannote/segmentation-3.0",
+      "size": 6958444,
+      "sha256": "24615ee884c897d9d2ba09bb4d30da6bb1b15e685065962db5b02e76e4996488"
+    },
+    {
+      "id": "speakers-embed",
+      "name": "Speaker comparison",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/speaker-recongition-models/3dspeaker_speech_campplus_sv_zh_en_16k-common_advanced.onnx",
+      "file": "model.onnx",
+      "license": "Apache-2.0",
+      "license_url": "https://github.com/modelscope/3D-Speaker/blob/main/LICENSE",
+      "size": 28281165,
+      "sha256": "53cab20ba8f2eb2f6e2d89ecc18e88ef3222169b61b4419cbc13666744a4574b"
+    },
+    {
+      "id": "separate",
+      "name": "Voice and background separation",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/source-separation-models/sherpa-onnx-spleeter-2stems-fp16.tar.bz2",
+      "strip": 1,
+      "license": "MIT",
+      "license_url": "https://github.com/deezer/spleeter/blob/master/LICENSE",
+      "size": 35271738,
+      "sha256": "d54561979bd2e08a51e7dbd99ac36bb47564e089eefd403636dbca93e811bba2"
+    }
+  ]
+}

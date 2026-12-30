@@ -1,0 +1,37 @@
+{
+  "format": 1,
+  "id": "kn",
+  "name": "Kannada",
+  "native": "ಕನ್ನಡ",
+  "recognize": "kn",
+  "translate": null,
+  "voices": [
+    {
+      "component": "voice-kn_IN-google-medium",
+      "engine": "vits",
+      "speakers": 45
+    }
+  ],
+  "components": [
+    {
+      "id": "voice-kn_IN-google-medium",
+      "name": "Voice: Google",
+      "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-kn_IN-google-medium.tar.bz2",
+      "strip": 1,
+      "size": 72972129,
+      "sha256": "782d23b2f1d4e3dcd68b93d5bb3b5f82f97595b6bc88af5b835ec03abfe87b9f",
+      "license": "Attribution-ShareAlike 4.0 International",
+      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/kn/kn_IN/google/medium/MODEL_CARD"
+    },
+    {
+      "id": "espeak-data",
+      "name": "Pronunciation rules",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2",
+      "strip": 1,
+      "license": "GPL-3.0",
+      "license_url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
+      "size": 7252012,
+      "sha256": "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533"
+    }
+  ]
+}
