@@ -1,0 +1,68 @@
+# Runs the scripts in installer/ on real Windows, macOS and Linux machines, installs each result,
+# checks that the app starts, and keeps the installers to download.
+name: Installer scripts
+on:
+  workflow_dispatch: {}
+  push: { branches: [main], paths: ["installer/**", ".github/workflows/installer-scripts.yml"] }
+permissions: { contents: read }
+concurrency: { group: installer-scripts, cancel-in-progress: true }
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: windows, os: windows-latest }
+          - { name: macos, os: macos-latest }
+          - { name: linux, os: ubuntu-22.04 }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build on Windows
+        if: matrix.name == 'windows'
+        shell: cmd
+        run: installer\build-windows.bat --yes
+      - name: Build on macOS
+        if: matrix.name == 'macos'
+        run: SVARA_PRIVATE_NODE=1 bash installer/build-macos.sh --yes
+      - name: Build on Linux
+        if: matrix.name == 'linux'
+        run: SVARA_PRIVATE_NODE=1 bash installer/build-linux.sh --yes
+      - name: Install and start on Windows
+        if: matrix.name == 'windows'
+        shell: pwsh
+        run: |
+          Start-Process (Get-Item installer/output/*.exe).FullName -ArgumentList '/S' -Wait
+          $app = Get-ChildItem "$env:LOCALAPPDATA\Svara" -Filter svara.exe
+          $p = Start-Process $app.FullName -PassThru
+          Start-Sleep 8
+          if ($p.HasExited) { throw "Svara closed by itself with code $($p.ExitCode)" }
+          "Svara is running"
+          Stop-Process $p
+      - name: Install and start on macOS
+        if: matrix.name == 'macos'
+        run: |
+          hdiutil attach installer/output/*.dmg -mountpoint /tmp/svara -nobrowse -quiet
+          cp -R /tmp/svara/Svara.app /Applications/
+          lipo -archs /Applications/Svara.app/Contents/MacOS/svara
+          codesign --verify --strict /Applications/Svara.app
+          /Applications/Svara.app/Contents/MacOS/svara &
+          sleep 8
+          kill -0 $!
+          echo "Svara is running"
+          kill $!
+      - name: Install and start on Linux
+        if: matrix.name == 'linux'
+        run: |
+          sudo apt-get install -y xvfb dbus-x11 ./installer/output/*.deb
+          xvfb-run -a dbus-run-session -- svara &
+          sleep 10
+          pgrep -x svara
+          echo "Svara is running"
+          pkill -x svara
+      - uses: actions/upload-artifact@v4
+        with:
+          name: svara-${{ matrix.name }}-UNSIGNED
+          path: installer/output/*
+          if-no-files-found: error
