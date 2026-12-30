@@ -5,11 +5,49 @@
   "native": "मराठी",
   "recognize": "mr",
   "translate": "mar_Deva",
+  "sample": "नमस्कार, तुम्ही कसे आहात? तुम्हाला भेटून आनंद झाला.",
   "voices": [
     {
       "component": "voice-mr_IN-google-medium",
       "engine": "vits",
-      "speakers": 9
+      "speakers": [
+        {
+          "sid": 0,
+          "pitch": 253
+        },
+        {
+          "sid": 1,
+          "pitch": 197
+        },
+        {
+          "sid": 2,
+          "pitch": 279
+        },
+        {
+          "sid": 3,
+          "pitch": 263
+        },
+        {
+          "sid": 4,
+          "pitch": 230
+        },
+        {
+          "sid": 5,
+          "pitch": 267
+        },
+        {
+          "sid": 6,
+          "pitch": 242
+        },
+        {
+          "sid": 7,
+          "pitch": 259
+        },
+        {
+          "sid": 8,
+          "pitch": 227
+        }
+      ]
     }
   ],
   "components": [
@@ -18,8 +56,8 @@
       "name": "Voice: Google",
       "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-mr_IN-google-medium.tar.bz2",
       "strip": 1,
-      "size": 72945159,
-      "sha256": "60af72b16465faef2e7e8cedd064a12c264564ba441727bf4e6d4d5d91d87175",
+      "size": 72945195,
+      "sha256": "c8c0fdb56ab147126674985950d172780d0e3c34af538b8488f53fcc6e9ed79a",
       "license": "Attribution-ShareAlike 4.0 International",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/mr/mr_IN/google/medium/MODEL_CARD"
     },

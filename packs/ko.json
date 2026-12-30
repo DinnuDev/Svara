@@ -5,18 +5,60 @@
   "native": "한국어",
   "recognize": "ko",
   "translate": "kor_Hang",
+  "sample": "안녕하세요, 어떻게 지내세요? 다시 만나서 반갑습니다.",
   "voices": [
     {
       "component": "voice-supertonic3",
       "engine": "supertonic",
       "lang": "ko",
-      "speakers": 10
+      "speakers": [
+        {
+          "sid": 0,
+          "pitch": 191
+        },
+        {
+          "sid": 1,
+          "pitch": 191
+        },
+        {
+          "sid": 2,
+          "pitch": 186
+        },
+        {
+          "sid": 3,
+          "pitch": 201
+        },
+        {
+          "sid": 4,
+          "pitch": 171
+        },
+        {
+          "sid": 5,
+          "pitch": 146
+        },
+        {
+          "sid": 6,
+          "pitch": 94
+        },
+        {
+          "sid": 7,
+          "pitch": 112
+        },
+        {
+          "sid": 8,
+          "pitch": 123
+        },
+        {
+          "sid": 9,
+          "pitch": 87
+        }
+      ]
     }
   ],
   "components": [
     {
       "id": "voice-supertonic3",
-      "name": "Voices: 10 speakers, shared by 8 languages",
+      "name": "Voices: 10 speakers, shared by 9 languages",
       "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
       "strip": 1,
       "license": "OpenRAIL-M",

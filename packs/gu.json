@@ -5,11 +5,153 @@
   "native": "ગુજરાતી",
   "recognize": "gu",
   "translate": "guj_Gujr",
+  "sample": "નમસ્તે, તમે કેમ છો? તમને મળીને આનંદ થયો.",
   "voices": [
     {
       "component": "voice-gu_IN-google-medium",
       "engine": "vits",
-      "speakers": 35
+      "speakers": [
+        {
+          "sid": 0,
+          "pitch": 269
+        },
+        {
+          "sid": 1,
+          "pitch": 255
+        },
+        {
+          "sid": 2,
+          "pitch": 255
+        },
+        {
+          "sid": 3,
+          "pitch": 242
+        },
+        {
+          "sid": 4,
+          "pitch": 208
+        },
+        {
+          "sid": 5,
+          "pitch": 227
+        },
+        {
+          "sid": 6,
+          "pitch": 216
+        },
+        {
+          "sid": 7,
+          "pitch": 264
+        },
+        {
+          "sid": 8,
+          "pitch": 235
+        },
+        {
+          "sid": 9,
+          "pitch": 276
+        },
+        {
+          "sid": 10,
+          "pitch": 242
+        },
+        {
+          "sid": 11,
+          "pitch": 237
+        },
+        {
+          "sid": 12,
+          "pitch": 235
+        },
+        {
+          "sid": 13,
+          "pitch": 189
+        },
+        {
+          "sid": 14,
+          "pitch": 232
+        },
+        {
+          "sid": 15,
+          "pitch": 253
+        },
+        {
+          "sid": 16,
+          "pitch": 272
+        },
+        {
+          "sid": 17,
+          "pitch": 259
+        },
+        {
+          "sid": 18,
+          "pitch": 176
+        },
+        {
+          "sid": 19,
+          "pitch": 148
+        },
+        {
+          "sid": 20,
+          "pitch": 170
+        },
+        {
+          "sid": 21,
+          "pitch": 167
+        },
+        {
+          "sid": 22,
+          "pitch": 136
+        },
+        {
+          "sid": 23,
+          "pitch": 143
+        },
+        {
+          "sid": 24,
+          "pitch": 123
+        },
+        {
+          "sid": 25,
+          "pitch": 155
+        },
+        {
+          "sid": 26,
+          "pitch": 116
+        },
+        {
+          "sid": 27,
+          "pitch": 118
+        },
+        {
+          "sid": 28,
+          "pitch": 147
+        },
+        {
+          "sid": 29,
+          "pitch": 152
+        },
+        {
+          "sid": 30,
+          "pitch": 138
+        },
+        {
+          "sid": 31,
+          "pitch": 162
+        },
+        {
+          "sid": 32,
+          "pitch": 130
+        },
+        {
+          "sid": 33,
+          "pitch": 131
+        },
+        {
+          "sid": 34,
+          "pitch": 127
+        }
+      ]
     }
   ],
   "components": [
@@ -18,8 +160,8 @@
       "name": "Voice: Google",
       "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-gu_IN-google-medium.tar.bz2",
       "strip": 1,
-      "size": 72952920,
-      "sha256": "393b15ed0dbc8f87ea648b0e321a413331cd8284c06bbbf772d3684cb6275064",
+      "size": 72952978,
+      "sha256": "96714b467ac3d7a236fb828d096faa66548577ea2e0db71d777c17e50daddff3",
       "license": "Attribution-ShareAlike 4.0 International",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/gu/gu_IN/google/medium/MODEL_CARD"
     },

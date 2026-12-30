@@ -5,11 +5,77 @@
   "native": "বাংলা",
   "recognize": "bn",
   "translate": "ben_Beng",
+  "sample": "নমস্কার, আপনি কেমন আছেন? আপনার সঙ্গে দেখা হয়ে ভালো লাগল।",
   "voices": [
     {
       "component": "voice-bn_BD-google-medium",
       "engine": "vits",
-      "speakers": 16
+      "speakers": [
+        {
+          "sid": 0,
+          "pitch": 146
+        },
+        {
+          "sid": 1,
+          "pitch": 159
+        },
+        {
+          "sid": 2,
+          "pitch": 156
+        },
+        {
+          "sid": 3,
+          "pitch": 175
+        },
+        {
+          "sid": 4,
+          "pitch": 155
+        },
+        {
+          "sid": 5,
+          "pitch": 162
+        },
+        {
+          "sid": 6,
+          "pitch": 153
+        },
+        {
+          "sid": 7,
+          "pitch": 166
+        },
+        {
+          "sid": 8,
+          "pitch": 161
+        },
+        {
+          "sid": 9,
+          "pitch": 137
+        },
+        {
+          "sid": 10,
+          "pitch": 179
+        },
+        {
+          "sid": 11,
+          "pitch": 177
+        },
+        {
+          "sid": 12,
+          "pitch": 266
+        },
+        {
+          "sid": 13,
+          "pitch": 166
+        },
+        {
+          "sid": 14,
+          "pitch": 160
+        },
+        {
+          "sid": 15,
+          "pitch": 241
+        }
+      ]
     }
   ],
   "components": [
@@ -18,8 +84,8 @@
       "name": "Voice: Google",
       "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-bn_BD-google-medium.tar.bz2",
       "strip": 1,
-      "size": 72956271,
-      "sha256": "cb0b62168f33560e7223f16ddfbc7aad9a5c24aa49130c16698f0b84f19e394c",
+      "size": 72956547,
+      "sha256": "1ca0b1d470990e3f189c7372669d86106633a0b2495b5eb7f4b3e43e06843da1",
       "license": "Attribution-ShareAlike 4.0 International",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/bn/bn_BD/google/medium/MODEL_CARD"
     },

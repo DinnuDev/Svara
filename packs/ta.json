@@ -5,11 +5,173 @@
   "native": "தமிழ்",
   "recognize": "ta",
   "translate": "tam_Taml",
+  "sample": "வணக்கம், நீங்கள் எப்படி இருக்கிறீர்கள்? உங்களைச் சந்தித்ததில் மகிழ்ச்சி.",
   "voices": [
     {
       "component": "voice-ta_IN-google-medium",
       "engine": "vits",
-      "speakers": 40
+      "speakers": [
+        {
+          "sid": 0,
+          "pitch": 294
+        },
+        {
+          "sid": 1,
+          "pitch": 251
+        },
+        {
+          "sid": 2,
+          "pitch": 226
+        },
+        {
+          "sid": 3,
+          "pitch": 204
+        },
+        {
+          "sid": 4,
+          "pitch": 238
+        },
+        {
+          "sid": 5,
+          "pitch": 237
+        },
+        {
+          "sid": 6,
+          "pitch": 248
+        },
+        {
+          "sid": 7,
+          "pitch": 216
+        },
+        {
+          "sid": 8,
+          "pitch": 245
+        },
+        {
+          "sid": 9,
+          "pitch": 227
+        },
+        {
+          "sid": 10,
+          "pitch": 274
+        },
+        {
+          "sid": 11,
+          "pitch": 253
+        },
+        {
+          "sid": 12,
+          "pitch": 266
+        },
+        {
+          "sid": 13,
+          "pitch": 241
+        },
+        {
+          "sid": 14,
+          "pitch": 208
+        },
+        {
+          "sid": 15,
+          "pitch": 218
+        },
+        {
+          "sid": 16,
+          "pitch": 232
+        },
+        {
+          "sid": 17,
+          "pitch": 212
+        },
+        {
+          "sid": 18,
+          "pitch": 240
+        },
+        {
+          "sid": 19,
+          "pitch": 251
+        },
+        {
+          "sid": 20,
+          "pitch": 245
+        },
+        {
+          "sid": 21,
+          "pitch": 259
+        },
+        {
+          "sid": 22,
+          "pitch": 199
+        },
+        {
+          "sid": 23,
+          "pitch": 150
+        },
+        {
+          "sid": 24,
+          "pitch": 172
+        },
+        {
+          "sid": 25,
+          "pitch": 165
+        },
+        {
+          "sid": 26,
+          "pitch": 193
+        },
+        {
+          "sid": 27,
+          "pitch": 141
+        },
+        {
+          "sid": 28,
+          "pitch": 122
+        },
+        {
+          "sid": 29,
+          "pitch": 192
+        },
+        {
+          "sid": 30,
+          "pitch": 157
+        },
+        {
+          "sid": 31,
+          "pitch": 159
+        },
+        {
+          "sid": 32,
+          "pitch": 130
+        },
+        {
+          "sid": 33,
+          "pitch": 150
+        },
+        {
+          "sid": 34,
+          "pitch": 138
+        },
+        {
+          "sid": 35,
+          "pitch": 140
+        },
+        {
+          "sid": 36,
+          "pitch": 158
+        },
+        {
+          "sid": 37,
+          "pitch": 123
+        },
+        {
+          "sid": 38,
+          "pitch": 138
+        },
+        {
+          "sid": 39,
+          "pitch": 122
+        }
+      ]
     }
   ],
   "components": [
@@ -18,8 +180,8 @@
       "name": "Voice: Google",
       "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-ta_IN-google-medium.tar.bz2",
       "strip": 1,
-      "size": 72962786,
-      "sha256": "2c007bceaa26591cdbc6b26cf0d1146165defbea629b616a218e91fced0652f1",
+      "size": 72962737,
+      "sha256": "0f6393dcef5109142a0ac8ae814192bf5c53c1839a88b3cf10dd013567c6cc92",
       "license": "Attribution-ShareAlike 4.0 International",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/ta/ta_IN/google/medium/MODEL_CARD"
     },

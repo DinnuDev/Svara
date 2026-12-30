@@ -5,11 +5,193 @@
   "native": "ಕನ್ನಡ",
   "recognize": "kn",
   "translate": null,
+  "sample": "ನಮಸ್ಕಾರ, ನೀವು ಹೇಗಿದ್ದೀರಿ? ನಿಮ್ಮನ್ನು ಭೇಟಿಯಾಗಿ ಸಂತೋಷವಾಯಿತು.",
   "voices": [
     {
       "component": "voice-kn_IN-google-medium",
       "engine": "vits",
-      "speakers": 45
+      "speakers": [
+        {
+          "sid": 0,
+          "pitch": 225
+        },
+        {
+          "sid": 1,
+          "pitch": 214
+        },
+        {
+          "sid": 2,
+          "pitch": 248
+        },
+        {
+          "sid": 3,
+          "pitch": 210
+        },
+        {
+          "sid": 4,
+          "pitch": 251
+        },
+        {
+          "sid": 5,
+          "pitch": 232
+        },
+        {
+          "sid": 6,
+          "pitch": 242
+        },
+        {
+          "sid": 7,
+          "pitch": 253
+        },
+        {
+          "sid": 8,
+          "pitch": 225
+        },
+        {
+          "sid": 9,
+          "pitch": 214
+        },
+        {
+          "sid": 10,
+          "pitch": 214
+        },
+        {
+          "sid": 11,
+          "pitch": 186
+        },
+        {
+          "sid": 12,
+          "pitch": 215
+        },
+        {
+          "sid": 13,
+          "pitch": 216
+        },
+        {
+          "sid": 14,
+          "pitch": 272
+        },
+        {
+          "sid": 15,
+          "pitch": 214
+        },
+        {
+          "sid": 16,
+          "pitch": 208
+        },
+        {
+          "sid": 17,
+          "pitch": 245
+        },
+        {
+          "sid": 18,
+          "pitch": 245
+        },
+        {
+          "sid": 19,
+          "pitch": 232
+        },
+        {
+          "sid": 20,
+          "pitch": 218
+        },
+        {
+          "sid": 21,
+          "pitch": 152
+        },
+        {
+          "sid": 22,
+          "pitch": 121
+        },
+        {
+          "sid": 23,
+          "pitch": 170
+        },
+        {
+          "sid": 24,
+          "pitch": 139
+        },
+        {
+          "sid": 25,
+          "pitch": 130
+        },
+        {
+          "sid": 26,
+          "pitch": 123
+        },
+        {
+          "sid": 27,
+          "pitch": 139
+        },
+        {
+          "sid": 28,
+          "pitch": 125
+        },
+        {
+          "sid": 29,
+          "pitch": 110
+        },
+        {
+          "sid": 30,
+          "pitch": 139
+        },
+        {
+          "sid": 31,
+          "pitch": 110
+        },
+        {
+          "sid": 32,
+          "pitch": 143
+        },
+        {
+          "sid": 33,
+          "pitch": 125
+        },
+        {
+          "sid": 34,
+          "pitch": 158
+        },
+        {
+          "sid": 35,
+          "pitch": 124
+        },
+        {
+          "sid": 36,
+          "pitch": 159
+        },
+        {
+          "sid": 37,
+          "pitch": 169
+        },
+        {
+          "sid": 38,
+          "pitch": 122
+        },
+        {
+          "sid": 39,
+          "pitch": 139
+        },
+        {
+          "sid": 40,
+          "pitch": 159
+        },
+        {
+          "sid": 41,
+          "pitch": 127
+        },
+        {
+          "sid": 42,
+          "pitch": 107
+        },
+        {
+          "sid": 43,
+          "pitch": 128
+        },
+        {
+          "sid": 44,
+          "pitch": 131
+        }
+      ]
     }
   ],
   "components": [
@@ -18,8 +200,8 @@
       "name": "Voice: Google",
       "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-kn_IN-google-medium.tar.bz2",
       "strip": 1,
-      "size": 72972129,
-      "sha256": "782d23b2f1d4e3dcd68b93d5bb3b5f82f97595b6bc88af5b835ec03abfe87b9f",
+      "size": 72972342,
+      "sha256": "ef58f986dccff578ba92551fd1167642519dcbd677aa1dc4408457bfa675ca6b",
       "license": "Attribution-ShareAlike 4.0 International",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/kn/kn_IN/google/medium/MODEL_CARD"
     },

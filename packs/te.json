@@ -5,21 +5,179 @@
   "native": "తెలుగు",
   "recognize": "te",
   "translate": "tel_Telu",
+  "sample": "నమస్కారం, మీరు ఎలా ఉన్నారు? మిమ్మల్ని కలవడం చాలా సంతోషంగా ఉంది.",
   "voices": [
     {
       "component": "voice-te_IN-google-medium",
       "engine": "vits",
-      "speakers": 39
-    },
-    {
-      "component": "voice-te_IN-maya-medium",
-      "engine": "vits",
-      "speakers": 1
+      "speakers": [
+        {
+          "sid": 0,
+          "pitch": 214
+        },
+        {
+          "sid": 1,
+          "pitch": 216
+        },
+        {
+          "sid": 2,
+          "pitch": 249
+        },
+        {
+          "sid": 3,
+          "pitch": 245
+        },
+        {
+          "sid": 4,
+          "pitch": 272
+        },
+        {
+          "sid": 5,
+          "pitch": 240
+        },
+        {
+          "sid": 6,
+          "pitch": 235
+        },
+        {
+          "sid": 7,
+          "pitch": 214
+        },
+        {
+          "sid": 8,
+          "pitch": 202
+        },
+        {
+          "sid": 9,
+          "pitch": 203
+        },
+        {
+          "sid": 10,
+          "pitch": 227
+        },
+        {
+          "sid": 11,
+          "pitch": 192
+        },
+        {
+          "sid": 12,
+          "pitch": 242
+        },
+        {
+          "sid": 13,
+          "pitch": 256
+        },
+        {
+          "sid": 14,
+          "pitch": 253
+        },
+        {
+          "sid": 15,
+          "pitch": 206
+        },
+        {
+          "sid": 16,
+          "pitch": 248
+        },
+        {
+          "sid": 17,
+          "pitch": 226
+        },
+        {
+          "sid": 18,
+          "pitch": 214
+        },
+        {
+          "sid": 19,
+          "pitch": 212
+        },
+        {
+          "sid": 20,
+          "pitch": 242
+        },
+        {
+          "sid": 21,
+          "pitch": 232
+        },
+        {
+          "sid": 22,
+          "pitch": 210
+        },
+        {
+          "sid": 23,
+          "pitch": 214
+        },
+        {
+          "sid": 24,
+          "pitch": 143
+        },
+        {
+          "sid": 25,
+          "pitch": 128
+        },
+        {
+          "sid": 26,
+          "pitch": 170
+        },
+        {
+          "sid": 27,
+          "pitch": 204
+        },
+        {
+          "sid": 28,
+          "pitch": 107
+        },
+        {
+          "sid": 29,
+          "pitch": 108
+        },
+        {
+          "sid": 30,
+          "pitch": 133
+        },
+        {
+          "sid": 31,
+          "pitch": 140
+        },
+        {
+          "sid": 32,
+          "pitch": 126
+        },
+        {
+          "sid": 33,
+          "pitch": 140
+        },
+        {
+          "sid": 34,
+          "pitch": 130
+        },
+        {
+          "sid": 35,
+          "pitch": 137
+        },
+        {
+          "sid": 36,
+          "pitch": 122
+        },
+        {
+          "sid": 37,
+          "pitch": 123
+        },
+        {
+          "sid": 38,
+          "pitch": 127
+        }
+      ]
     },
     {
       "component": "voice-te_IN-venkatesh-medium",
       "engine": "vits",
-      "speakers": 1
+      "speakers": [
+        {
+          "sid": 0,
+          "pitch": 174
+        }
+      ]
     }
   ],
   "components": [
@@ -28,28 +186,18 @@
       "name": "Voice: Google",
       "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-te_IN-google-medium.tar.bz2",
       "strip": 1,
-      "size": 72955197,
-      "sha256": "666dbf29a7f2e37609ae6cbb24c714cb084b6f935b9a587d947671866f959240",
+      "size": 72955782,
+      "sha256": "00b37b7eb47e1993ce45d2122e362d28aefbbab78da06d39c5ecc189084605d7",
       "license": "Attribution-ShareAlike 4.0 International",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/te/te_IN/google/medium/MODEL_CARD"
-    },
-    {
-      "id": "voice-te_IN-maya-medium",
-      "name": "Voice: Maya",
-      "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-te_IN-maya-medium.tar.bz2",
-      "strip": 1,
-      "size": 59834248,
-      "sha256": "a3dcf10aa4ff9c603ae1804a67be77db13dcc1bfaf3ab843af82565addfeb4e9",
-      "license": "www.iitm.ac.in/donlab/indictts/downloads/license.pdf",
-      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/te/te_IN/maya/medium/MODEL_CARD"
     },
     {
       "id": "voice-te_IN-venkatesh-medium",
       "name": "Voice: Venkatesh",
       "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-te_IN-venkatesh-medium.tar.bz2",
       "strip": 1,
-      "size": 60004658,
-      "sha256": "ad3a8bd1d99004f566fc8e3b24459e1013eaa8d7d4da2bb7e61bd1092606470c",
+      "size": 60004699,
+      "sha256": "d63aaf717c7b9ace8f6f62cc5489911a2ee3ac987b4c2470b3c7f69c7f73fb87",
       "license": "CC-BY-4.0",
       "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/te/te_IN/venkatesh/medium/MODEL_CARD"
     },

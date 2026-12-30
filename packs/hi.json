@@ -5,64 +5,66 @@
   "native": "हिन्दी",
   "recognize": "hi",
   "translate": "hin_Deva",
+  "sample": "नमस्ते, आप कैसे हैं? आपसे मिलकर बहुत अच्छा लगा।",
   "voices": [
     {
       "component": "voice-supertonic3",
       "engine": "supertonic",
       "lang": "hi",
-      "speakers": 10
-    },
-    {
-      "component": "voice-hi_IN-pratham-medium",
-      "engine": "vits",
-      "speakers": 1
-    },
-    {
-      "component": "voice-hi_IN-priyamvada-medium",
-      "engine": "vits",
-      "speakers": 1
+      "speakers": [
+        {
+          "sid": 0,
+          "pitch": 191
+        },
+        {
+          "sid": 1,
+          "pitch": 191
+        },
+        {
+          "sid": 2,
+          "pitch": 186
+        },
+        {
+          "sid": 3,
+          "pitch": 201
+        },
+        {
+          "sid": 4,
+          "pitch": 171
+        },
+        {
+          "sid": 5,
+          "pitch": 146
+        },
+        {
+          "sid": 6,
+          "pitch": 94
+        },
+        {
+          "sid": 7,
+          "pitch": 112
+        },
+        {
+          "sid": 8,
+          "pitch": 123
+        },
+        {
+          "sid": 9,
+          "pitch": 87
+        }
+      ]
     }
   ],
   "components": [
     {
       "id": "voice-supertonic3",
-      "name": "Voices: 10 speakers, shared by 8 languages",
+      "name": "Voices: 10 speakers, shared by 9 languages",
       "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2",
       "strip": 1,
       "license": "OpenRAIL-M",
       "license_url": "https://huggingface.co/Supertone/supertonic-3/blob/main/LICENSE",
       "size": 128774318,
       "sha256": "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427"
-    },
-    {
-      "id": "voice-hi_IN-pratham-medium",
-      "name": "Voice: Pratham",
-      "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-hi_IN-pratham-medium.tar.bz2",
-      "strip": 1,
-      "size": 59971546,
-      "sha256": "3b58a06018dd4b59efa71a779a17895b6e800303dcaa14ff684687f773d1b9b1",
-      "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/hi/hi_IN/pratham/medium/MODEL_CARD"
-    },
-    {
-      "id": "voice-hi_IN-priyamvada-medium",
-      "name": "Voice: Priyamvada",
-      "url": "https://github.com/DinnuDev/Svara/releases/download/voices-1/svara-voice-hi_IN-priyamvada-medium.tar.bz2",
-      "strip": 1,
-      "size": 59978114,
-      "sha256": "d6848c05774c0c94b37883c84caf152581908554a23c66d28aff01832af27151",
-      "license": "http://creativecommons.org/licenses/by-nc-sa/4.0/",
-      "license_url": "https://huggingface.co/rhasspy/piper-voices/blob/main/hi/hi_IN/priyamvada/medium/MODEL_CARD"
-    },
-    {
-      "id": "espeak-data",
-      "name": "Pronunciation rules",
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/espeak-ng-data.tar.bz2",
-      "strip": 1,
-      "license": "GPL-3.0",
-      "license_url": "https://github.com/espeak-ng/espeak-ng/blob/master/COPYING",
-      "size": 7252012,
-      "sha256": "4135ccf82e1f40613491c0874d4945ae9e9c7840933d8e25a6f9e003d9ebf533"
     },
     {
       "id": "translation",

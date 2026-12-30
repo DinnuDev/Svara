@@ -20,7 +20,7 @@
       "recognize": true,
       "translate": true,
       "voice": true,
-      "size": 658968493
+      "size": 531766821
     },
     {
       "id": "te",
@@ -30,7 +30,7 @@
       "recognize": true,
       "translate": true,
       "voice": true,
-      "size": 603038618
+      "size": 543204996
     },
     {
       "id": "ta",
@@ -40,7 +40,7 @@
       "recognize": true,
       "translate": true,
       "voice": true,
-      "size": 483207301
+      "size": 483207252
     },
     {
       "id": "kn",
@@ -50,7 +50,7 @@
       "recognize": true,
       "translate": false,
       "voice": true,
-      "size": 80224141
+      "size": 80224354
     },
     {
       "id": "ml",
@@ -60,7 +60,7 @@
       "recognize": true,
       "translate": false,
       "voice": true,
-      "size": 199826153
+      "size": 80213944
     },
     {
       "id": "bn",
@@ -70,7 +70,7 @@
       "recognize": true,
       "translate": true,
       "voice": true,
-      "size": 483200786
+      "size": 483201062
     },
     {
       "id": "mr",
@@ -80,7 +80,7 @@
       "recognize": true,
       "translate": true,
       "voice": true,
-      "size": 483189674
+      "size": 483189710
     },
     {
       "id": "gu",
@@ -90,7 +90,7 @@
       "recognize": true,
       "translate": true,
       "voice": true,
-      "size": 483197435
+      "size": 483197493
     },
     {
       "id": "pa",
@@ -151,16 +151,6 @@
       "translate": true,
       "voice": true,
       "size": 531766821
-    },
-    {
-      "id": "zh",
-      "name": "Chinese",
-      "native": "中文",
-      "file": "zh.json",
-      "recognize": true,
-      "translate": true,
-      "voice": true,
-      "size": 470080140
     },
     {
       "id": "ar",

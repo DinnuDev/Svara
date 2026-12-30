@@ -7,7 +7,7 @@
       "name": "Speech library",
       "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-linux-x64-shared-lib.tar.bz2",
       "strip": 1,
-      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license": "Apache-2.0",
       "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
       "size": 10803890,
       "sha256": "aa6c181dc00285bb56ad0c9d7dcce77e536d44e265f96cb87da29cc8761ab242"
@@ -18,7 +18,7 @@
       "name": "Speech library",
       "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-osx-universal2-shared-lib.tar.bz2",
       "strip": 1,
-      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license": "Apache-2.0",
       "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
       "size": 20618611,
       "sha256": "d8d86685fdc42ee5b335d7bf1192b17d07a40bb53171d4dd9422b121befabce5"
@@ -29,7 +29,7 @@
       "name": "Speech library",
       "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-osx-universal2-shared-lib.tar.bz2",
       "strip": 1,
-      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license": "Apache-2.0",
       "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
       "size": 20618611,
       "sha256": "d8d86685fdc42ee5b335d7bf1192b17d07a40bb53171d4dd9422b121befabce5"
@@ -40,10 +40,54 @@
       "name": "Speech library",
       "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v2.0.4/sherpa-onnx-v2.0.4-win-x64-shared-MT-Release-lib.tar.bz2",
       "strip": 1,
-      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license": "Apache-2.0",
       "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
       "size": 8720908,
       "sha256": "895a0160132486804490370626028fc97eac9c2fa3fcf6284b838ebbe4d15050"
+    },
+    {
+      "id": "voice-library",
+      "platform": "linux-x86_64",
+      "name": "Voice library",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-linux-x64-shared-lib.tar.bz2",
+      "strip": 1,
+      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
+      "size": 9816899,
+      "sha256": "3892d184be41027e18165e67f549cd4e4cdd8dcd73ac5579e97afd55e14e30b6"
+    },
+    {
+      "id": "voice-library",
+      "platform": "macos-aarch64",
+      "name": "Voice library",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-osx-universal2-shared-lib.tar.bz2",
+      "strip": 1,
+      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
+      "size": 18819320,
+      "sha256": "c1cca5b4a1867543e27d42fbea513983e73f629d0aa53b43b51555a71d2108d9"
+    },
+    {
+      "id": "voice-library",
+      "platform": "macos-x86_64",
+      "name": "Voice library",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-osx-universal2-shared-lib.tar.bz2",
+      "strip": 1,
+      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
+      "size": 18819320,
+      "sha256": "c1cca5b4a1867543e27d42fbea513983e73f629d0aa53b43b51555a71d2108d9"
+    },
+    {
+      "id": "voice-library",
+      "platform": "windows-x86_64",
+      "name": "Voice library",
+      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/v1.13.8/sherpa-onnx-v1.13.8-win-x64-shared-MT-Release-lib.tar.bz2",
+      "strip": 1,
+      "license": "Apache-2.0, includes eSpeak NG (GPL-3.0)",
+      "license_url": "https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE",
+      "size": 8032957,
+      "sha256": "b8eedf41bd6d3779218887b48367bb7a3ece5aaa7667f01f69ee823a12b0a9e7"
     },
     {
       "id": "ffmpeg",
@@ -135,24 +179,13 @@
     },
     {
       "id": "asr-turbo",
-      "name": "Speech recognition, accurate",
+      "name": "Speech recognition",
       "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-turbo.tar.bz2",
       "strip": 1,
       "license": "MIT",
       "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
       "size": 563790207,
       "sha256": "b11acbbcd660b44a8e0df33724feb5aaa709cf65668f2823d59f656312544f22"
-    },
-    {
-      "id": "asr-base",
-      "name": "Speech recognition, fast",
-      "optional": true,
-      "url": "https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-whisper-base.tar.bz2",
-      "strip": 1,
-      "license": "MIT",
-      "license_url": "https://github.com/openai/whisper/blob/main/LICENSE",
-      "size": 207557382,
-      "sha256": "911b2083efd7c0dca2ac3b358b75222660dc09fb716d64fbfc417ba6c99ff3de"
     },
     {
       "id": "speakers-segment",
