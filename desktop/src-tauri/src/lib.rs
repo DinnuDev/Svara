@@ -1,4 +1,13 @@
 mod cloud;
+mod engine;
+mod media;
+mod packs;
+#[allow(warnings, clippy::all)]
+mod speech_sys;
+mod studio;
+#[allow(warnings, clippy::all)]
+mod voice_sys;
+mod wav;
 use cloud::{Cloud, Reply, Status};
 use serde_json::Value;
 use tauri::{AppHandle, Manager, State};
@@ -39,6 +48,11 @@ async fn save_file(app: AppHandle, name: String, text: String) -> Result<bool, S
     Ok(true)
 }
 
+/// The same program, started by the app itself for one speech job at a time.
+pub fn engine_main() -> i32 {
+    engine::main()
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
@@ -51,10 +65,17 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
         .setup(|app| {
+            let data = std::env::var_os("SVARA_DATA").map(Into::into).unwrap_or(app.path().app_local_data_dir()?);
+            app.manage(studio::Studio::open(data)?);
             app.manage(Cloud::load(app.path().app_config_dir()?.join("cloud.json")));
             Ok(())
         })
-        .invoke_handler(tauri::generate_handler![cloud_status, sign_in, cancel_sign_in, sign_out, api, save_file])
-        .run(tauri::generate_context!())
-        .expect("Svara couldn't start");
+        .invoke_handler(tauri::generate_handler![cloud_status, sign_in, cancel_sign_in, sign_out, api, save_file, studio::boot, studio::save_settings, studio::save_project, studio::delete_project, studio::load_peaks, studio::packs_refresh, studio::pack_remove, studio::pick_video, studio::pick_save, studio::show_file, studio::open_link, studio::start, studio::stop, studio::check_log, studio::check_done])
+        .build(tauri::generate_context!())
+        .expect("Svara couldn't start")
+        .run(|app, e| {
+            if let tauri::RunEvent::Exit = e {
+                app.state::<studio::Studio>().stop_all();
+            }
+        });
 }

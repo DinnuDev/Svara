@@ -1,4 +1,7 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 fn main() {
+    if std::env::args().nth(1).as_deref() == Some("--engine") {
+        std::process::exit(svara_lib::engine_main());
+    }
     svara_lib::run()
 }
