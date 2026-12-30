@@ -8,6 +8,7 @@ Video dubbing workstation: a desktop app, and an optional server for team sign-i
 | `desktop/` | The installable app (Tauri 2, Rust) |
 | `server/` | Sign-in, organizations and sharing (Rust, PostgreSQL) |
 | `deploy/` | Docker setup with automatic https |
+| `installer/` | Scripts that build an installer for Windows, macOS or Linux |
 | `docs/` | [Server setup](docs/server-setup.md), [certificates](docs/certificates.md) |
 
 ## Status
@@ -31,6 +32,18 @@ curl "http://127.0.0.1:9101/person?sub=u1&email=ana@acme.test&name=Ana"
 ```
 
 Then sign in with server `http://127.0.0.1:8099` and organization `acme`.
+
+## Build an installer
+
+Run the script for the system you are on. Each one checks for the build tools, offers to install what's missing, bundles the code and puts one installer in `installer/output`.
+
+| System | Run | You get |
+|---|---|---|
+| Windows 10 or 11 | Double-click `installer\build-windows.bat` | A setup `.exe` |
+| macOS 11 or newer | `bash installer/build-macos.sh` | A `.dmg` for Apple silicon and Intel |
+| Linux | `bash installer/build-linux.sh` | `.deb`, `.rpm` or AppImage, to suit your system |
+
+An installer has to be built on the system it is for. To get all three without owning all three, run the **Installer scripts** workflow in the Actions tab. These installers aren't signed; see [certificates](docs/certificates.md) for signed releases.
 
 ## Test it
 
