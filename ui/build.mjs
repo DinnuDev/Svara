@@ -1,6 +1,4 @@
-// Builds two things from one source:
-//   ui/out/index.html   the single-file browser prototype
-//   desktop/dist/       the desktop interface, with bundled fonts and team features
+// Builds the desktop interface into desktop/dist, with bundled fonts.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -8,9 +6,6 @@ import { fileURLToPath } from 'node:url';
 const R = path.dirname(fileURLToPath(import.meta.url)), rd = f => fs.readFileSync(path.join(R, f), 'utf8').replace(/\r\n/g, '\n');
 const js = fs.readdirSync(path.join(R, 'src')).filter(f => /^\d+_.*\.js$/.test(f)).sort().map(f => rd('src/' + f)).join('\n');
 const head = rd('src/head.html'), body = rd('src/body.html');
-fs.mkdirSync(path.join(R, 'out'), { recursive: true });
-fs.writeFileSync(path.join(R, 'out/index.html'), `${head}${body}<script>\n'use strict';\n${js}</script>\n</body>\n</html>\n`);
-
 const D = path.join(R, '../desktop/dist'); fs.rmSync(D, { recursive: true, force: true }); fs.mkdirSync(path.join(D, 'fonts'), { recursive: true });
 // Desktop: fonts ship with the app, and all script is in files so the security policy can forbid inline code.
 const FONTS = [['ibm-plex-sans', 'IBM Plex Sans', ['latin', 'latin-ext'], [400, 500, 600]], ['ibm-plex-sans-condensed', 'IBM Plex Sans Condensed', ['latin'], [500, 600]], ...['telugu', 'tamil', 'kannada', 'malayalam', 'bengali', 'gujarati', 'gurmukhi', 'devanagari'].map(s => ['noto-sans-' + s, 'Noto Sans ' + s[0].toUpperCase() + s.slice(1), [s], [400, 600]])];
@@ -20,9 +15,8 @@ for (const [pkg, fam, subs, ws] of FONTS) for (const s of subs) for (const w of 
 fs.writeFileSync(path.join(D, 'fonts.css'), css);
 fs.copyFileSync(path.join(R, 'node_modules/@fontsource/ibm-plex-sans/LICENSE'), path.join(D, 'fonts/LICENSE-IBM-Plex.txt'));
 fs.copyFileSync(path.join(R, 'node_modules/@fontsource/noto-sans-telugu/LICENSE'), path.join(D, 'fonts/LICENSE-Noto.txt'));
-fs.writeFileSync(path.join(D, 'app.js'), `'use strict';\n${js}`);
-fs.writeFileSync(path.join(D, 'cloud.js'), rd('src/cloud.js'));
-const dh = head.replace(/<link rel="preconnect"[^>]*>\n/, '').replace(/<link rel="stylesheet" href="https:[^>]*>/, '<link rel="stylesheet" href="fonts.css">').replace(/<meta name="claude:search"[^>]*>\n/, '');
-if (/https?:\/\/fonts/.test(dh)) throw new Error('A web font link is left in the desktop build');
-fs.writeFileSync(path.join(D, 'index.html'), `${dh}${body}<script src="app.js"></script>\n<script src="cloud.js"></script>\n</body>\n</html>\n`);
-console.log('Built ui/out/index.html and desktop/dist');
+fs.writeFileSync(path.join(D, 'app.js'), js);
+for (const f of ['cloud.js', 'check.js']) fs.writeFileSync(path.join(D, f), rd('src/' + f));
+const own = 'boot().then(b => b?.check ? SVARA_RUN_CHECK() : window.SVARA_CLOUD?.());\n'; fs.writeFileSync(path.join(D, 'start.js'), own);
+fs.writeFileSync(path.join(D, 'index.html'), `${head}${body}<script src="app.js"></script>\n<script src="cloud.js"></script>\n<script src="check.js"></script>\n<script src="start.js"></script>\n</body>\n</html>\n`);
+console.log('Built desktop/dist');
