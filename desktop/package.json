@@ -1,0 +1,7 @@
+{
+  "name": "svara-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": { "ui": "npm --prefix ../ui ci && npm --prefix ../ui run build", "dev": "tauri dev", "build": "tauri build" },
+  "devDependencies": { "@tauri-apps/cli": "^2" }
+}
