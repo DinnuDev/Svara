@@ -1,0 +1,26 @@
+# Converts the voices, publishes them as a release, and writes packs/*.json with exact sizes and checksums.
+name: Language packs
+on: { workflow_dispatch: {} }
+permissions: { contents: write }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env: { GH_TOKEN: "${{ github.token }}", VOICE_OUT: /tmp/voices }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install onnx
+      - run: python packs/tools/build_packs.py
+      - name: Publish the voices
+        run: |
+          gh release view voices-1 >/dev/null 2>&1 || gh release create voices-1 --title "Voice files" --notes "Voices used by the language packs. The app downloads these by itself. Each file contains its own license card."
+          gh release upload voices-1 /tmp/voices/*.tar.bz2 --clobber
+      - name: Save the pack files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packs/*.json
+          git commit -m "Update language packs" || exit 0
+          git pull --rebase
+          git push
