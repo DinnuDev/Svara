@@ -8,3 +8,5 @@ ui/out/
 *.pfx
 *.p8
 *.pem
+installer/.tools/
+installer/output/
