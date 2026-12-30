@@ -1,0 +1,10 @@
+node_modules/
+target/
+desktop/dist/
+desktop/src-tauri/gen/
+ui/out/
+.env
+*.p12
+*.pfx
+*.p8
+*.pem
